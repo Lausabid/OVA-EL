@@ -3,6 +3,8 @@ import { offlineStore } from '../core/offline';
 import { settingsStore } from '../core/state';
 import { useStore } from '../core/store';
 import type { QualityName } from '../engine/quality';
+import { toggleFullscreen, useFullscreen } from '../core/fullscreen';
+import { Icon } from './Art';
 
 export function ConnectionBadge({ className = '' }: { className?: string }) {
   const online = useStore(offlineStore, (s) => s.online);
@@ -58,3 +60,22 @@ export function QualityPicker({ compact = false }: { compact?: boolean }) {
   );
 }
 
+
+/** Botón de pantalla completa. `labeled` muestra el texto (menú); si no, solo el icono (juego). */
+export function FullscreenButton({ labeled = false, className = '' }: { labeled?: boolean; className?: string }) {
+  const on = useFullscreen();
+  const label = on ? 'Salir de pantalla completa' : 'Pantalla completa';
+  if (labeled) {
+    return (
+      <button className={`fs-pill ${className}`} onClick={() => toggleFullscreen()} aria-pressed={on} title={label}>
+        <Icon name={on ? 'fullscreen-exit' : 'fullscreen'} size={18} />
+        <span>{label}</span>
+      </button>
+    );
+  }
+  return (
+    <button className={`iconbtn ${className}`} onClick={() => toggleFullscreen()} aria-pressed={on} aria-label={label} title={label}>
+      <Icon name={on ? 'fullscreen-exit' : 'fullscreen'} />
+    </button>
+  );
+}

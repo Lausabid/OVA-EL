@@ -7,6 +7,7 @@ import { hudStore, openOverlay, progressStore, settingsStore, toast, uiStore } f
 import { useStore } from '../core/store';
 import { gameRef } from './gameRef';
 import { Icon, PonchiAvatar } from './Art';
+import { FullscreenButton } from './Widgets';
 
 export const isTouchDevice = () =>
   typeof window !== 'undefined' && (window.matchMedia?.('(pointer: coarse)').matches || 'ontouchstart' in window);
@@ -60,7 +61,7 @@ export function Hud() {
   return (
     <div className="no-print pointer-events-none fixed inset-0 z-30 select-none">
       {/* Objetivo: una sola tarjeta, sobria */}
-      <div className="pointer-events-none absolute left-3 top-3 max-w-[min(420px,calc(100vw-5rem))]">
+      <div className="pointer-events-none absolute left-3 top-3 max-w-[min(420px,calc(100vw-5rem))] md:max-w-[min(420px,calc(100vw-23rem))]">
         <div className="glass px-3 py-2">
           <div className="flex items-center gap-2 text-[0.7rem] font-extrabold uppercase tracking-wider" style={{ color: 'var(--gold)' }}>
             <span className="truncate">{target ? `Nivel ${hud.targetStation + 1} · ${target.name}` : 'Viaje completado'}</span>
@@ -88,9 +89,12 @@ export function Hud() {
       </div>
 
       {/* Botones superiores: solo lo esencial */}
-      <div className="pointer-events-auto absolute right-3 top-3 flex flex-col gap-2 sm:flex-row">
+      <div className="pointer-events-auto absolute right-3 top-3 flex flex-col gap-2 md:flex-row">
         <button className="iconbtn" aria-label="Escuchar la indicación (H)" title="Escuchar la indicación (H)" onClick={() => (speech.lastText ? speech.repeat() : gameRef.current?.speakObjective())}>
           <Icon name="sound" />
+        </button>
+        <button className="iconbtn" aria-label="Contenidos: conceptos, cuentos e historietas" title="Contenidos" onClick={() => openOverlay({ type: 'contents' })}>
+          <Icon name="library" />
         </button>
         <button className="iconbtn" aria-label="Mapa (M)" title="Mapa (M)" onClick={() => openOverlay({ type: 'map' })}>
           <Icon name="map" />
@@ -98,6 +102,7 @@ export function Hud() {
         <button className="iconbtn" aria-label="Bitácora (J)" title="Bitácora (J)" onClick={() => openOverlay({ type: 'journal' })}>
           <Icon name="book" />
         </button>
+        <FullscreenButton />
         <button className="iconbtn" aria-label="Ajustes y ayuda (Esc)" title="Ajustes y ayuda (Esc)" onClick={() => openOverlay({ type: 'settings' })}>
           <Icon name="gear" />
         </button>

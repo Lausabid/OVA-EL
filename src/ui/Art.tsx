@@ -82,6 +82,56 @@ export function RiverArt({ className = '', dusk = false }: { className?: string;
   );
 }
 
+export function LiaAvatar({ size = 84 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 100 100" role="img" aria-label="Lía, la protagonista">
+      <circle cx="50" cy="50" r="48" fill="#ff6f91" opacity="0.3" />
+      <path d="M30 88 Q50 70 70 88 L70 100 L30 100Z" fill="#ff6f91" />
+      <rect x="44" y="66" width="12" height="12" fill="#f6cfae" />
+      <circle cx="50" cy="48" r="22" fill="#f6cfae" />
+      <path d="M26 48 Q24 22 50 22 Q76 22 74 48 Q66 34 50 34 Q34 34 26 48Z" fill="#5a3522" />
+      <circle cx="78" cy="44" r="7" fill="#5a3522" />
+      <circle cx="42" cy="50" r="2.6" fill="#1d1410" />
+      <circle cx="58" cy="50" r="2.6" fill="#1d1410" />
+      <path d="M42 60 Q50 67 58 60" stroke="#6b2b25" strokeWidth="2.5" fill="none" strokeLinecap="round" />
+      <circle cx="36" cy="58" r="3.5" fill="#e8908a" opacity="0.6" />
+      <circle cx="64" cy="58" r="3.5" fill="#e8908a" opacity="0.6" />
+    </svg>
+  );
+}
+
+/** Personajes secundarios de las historietas. */
+export function PersonAvatar({ kind, size = 84 }: { kind: 'ramiro' | 'sara'; size?: number }) {
+  const old = kind === 'ramiro';
+  return (
+    <svg width={size} height={size} viewBox="0 0 100 100" role="img" aria-label={old ? 'Don Ramiro, pescador' : 'Sara, una niña del muelle'}>
+      <circle cx="50" cy="50" r="48" fill={old ? '#4aa3df' : '#f2b632'} opacity="0.3" />
+      <path d="M26 100 Q28 72 50 70 Q72 72 74 100Z" fill={old ? '#3d6b8c' : '#f2b632'} />
+      <rect x="44" y="62" width="12" height="12" fill={old ? '#c99a74' : '#d9a479'} />
+      <circle cx="50" cy="46" r="21" fill={old ? '#c99a74' : '#d9a479'} />
+      {old ? (
+        <>
+          <ellipse cx="50" cy="30" rx="36" ry="8" fill="#e0b860" />
+          <path d="M32 30 Q34 12 50 12 Q66 12 68 30Z" fill="#edca7a" />
+          <rect x="33" y="26" width="34" height="4" fill="#8a5a2b" />
+          <path d="M38 62 Q50 56 62 62 Q50 68 38 62Z" fill="#d8d8d8" />
+        </>
+      ) : (
+        <>
+          <path d="M28 46 Q26 22 50 22 Q74 22 72 46 Q64 32 50 32 Q36 32 28 46Z" fill="#2b1a12" />
+          <path d="M28 46 Q22 64 28 82" stroke="#2b1a12" strokeWidth="7" fill="none" strokeLinecap="round" />
+          <path d="M72 46 Q78 64 72 82" stroke="#2b1a12" strokeWidth="7" fill="none" strokeLinecap="round" />
+          <circle cx="28" cy="84" r="4" fill="#e0607e" />
+          <circle cx="72" cy="84" r="4" fill="#e0607e" />
+        </>
+      )}
+      <circle cx="42" cy="48" r="2.6" fill="#1d1410" />
+      <circle cx="58" cy="48" r="2.6" fill="#1d1410" />
+      {old ? <path d="M43 58 Q50 54 57 58" stroke="#6b2b25" strokeWidth="2.5" fill="none" strokeLinecap="round" /> : <path d="M42 57 Q50 64 58 57" stroke="#6b2b25" strokeWidth="2.5" fill="none" strokeLinecap="round" />}
+    </svg>
+  );
+}
+
 export function Medal({ color, label, size = 64, locked = false }: { color: string; label: string; size?: number; locked?: boolean }) {
   return (
     <svg width={size} height={size} viewBox="0 0 64 64" role="img" aria-label={label}>
@@ -165,6 +215,56 @@ export function Icon({ name, size = 22 }: { name: string; size?: number }) {
       return (
         <svg {...p}>
           <path d="M12 3v18M5 10l7-7 7 7" />
+        </svg>
+      );
+    case 'library':
+      return (
+        <svg {...p}>
+          <path d="M4 4h4v16H4zM10 4h4v16h-4z" />
+          <path d="m16.5 5.5 3.6-1 3 14.6-3.6 1z" transform="translate(-1.5 0)" />
+        </svg>
+      );
+    case 'fullscreen':
+      return (
+        <svg {...p}>
+          <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+        </svg>
+      );
+    case 'fullscreen-exit':
+      return (
+        <svg {...p}>
+          <path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" />
+        </svg>
+      );
+    case 'chart':
+      return (
+        <svg {...p}>
+          <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
+        </svg>
+      );
+    case 'info':
+      return (
+        <svg {...p}>
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 11v6M12 7.5h.01" />
+        </svg>
+      );
+    case 'prev':
+      return (
+        <svg {...p}>
+          <path d="m15 5-7 7 7 7" />
+        </svg>
+      );
+    case 'next':
+      return (
+        <svg {...p}>
+          <path d="m9 5 7 7-7 7" />
+        </svg>
+      );
+    case 'external':
+      return (
+        <svg {...p}>
+          <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
         </svg>
       );
     default:

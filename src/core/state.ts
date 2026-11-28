@@ -90,6 +90,7 @@ export type Overlay =
   | { type: 'settings' }
   | { type: 'credits' }
   | { type: 'help' }
+  | { type: 'contents' }
   | { type: 'badge'; ids: string[] };
 
 export interface UIState {

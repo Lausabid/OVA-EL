@@ -8,6 +8,7 @@ import { Subtitles, ToastView } from './ui/Hud';
 import { MapOverlay } from './ui/MapView';
 import { ModuleRunner } from './ui/ModuleRunner';
 import { Icon } from './ui/Art';
+import { ContentsPanel } from './ui/Contents';
 import { BadgePopup, CreditsPanel, HelpPanel, Journal, SettingsPanel } from './ui/Panels';
 import { Ending, Intro, Menu, Report, startInfo } from './ui/Screens';
 
@@ -21,6 +22,7 @@ function Overlays() {
     settings: 'Ajustes y accesibilidad',
     credits: 'Créditos, REDA y licencia',
     help: 'Ayuda y controles',
+    contents: 'Contenidos',
   };
   let body;
   if (overlay.type === 'module') body = <ModuleRunner key={overlay.moduleId} station={overlay.station} moduleId={overlay.moduleId} />;
@@ -39,6 +41,7 @@ function Overlays() {
           {overlay.type === 'settings' && <SettingsPanel inGame={screen === 'game'} />}
           {overlay.type === 'credits' && <CreditsPanel />}
           {overlay.type === 'help' && <HelpPanel />}
+          {overlay.type === 'contents' && <ContentsPanel />}
           {overlay.type === 'badge' && <BadgePopup ids={overlay.ids} />}
         </div>
       </div>

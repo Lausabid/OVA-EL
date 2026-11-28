@@ -235,15 +235,16 @@ export function HelpPanel() {
             <li>Botón «Correr»: mantiene el paso rápido.</li>
             <li>Arrastra en cualquier parte libre para girar la cámara.</li>
             <li>Botón dorado: acción contextual. Botón «Frenar» a bordo.</li>
+            <li>Botón de pantalla completa (esquina superior): más espacio para jugar y leer.</li>
           </ul>
         </div>
       </div>
       <div className="card">
         <h3 className="m-0 mb-1 font-extrabold">Sin internet y celulares sencillos</h3>
         <ul className="m-0 list-disc pl-5 text-sm leading-relaxed">
-          <li>Abre la aplicación <b>una sola vez con internet</b>. Cuando el menú diga «Guardado: funciona sin internet», ya puedes usarla sin conexión, sin gastar datos.</li>
+          <li>Abre la aplicación <b>una sola vez con internet</b>. Cuando en Ajustes diga «Guardado: funciona sin internet», ya puedes usarla sin conexión, sin gastar datos.</li>
           <li>Tu avance se guarda en el mismo dispositivo; no necesita internet ni cuenta.</li>
-          <li>Si el juego va lento o el celular se calienta, elige gráficos <b>Básico</b> en el menú o en Ajustes.</li>
+          <li>Si el juego va lento o el celular se calienta, elige gráficos <b>Básico</b> en Ajustes.</li>
           <li>Puedes girar el celular: en horizontal y en vertical los textos se pueden recorrer deslizando.</li>
         </ul>
       </div>

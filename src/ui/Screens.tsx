@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { INTRO_PANELS } from '../content/dialogue';
 import { STATIONS } from '../content/stations';
 import { skillById, SKILLS } from '../core/skills';
@@ -16,13 +16,61 @@ import {
   weakSkills,
 } from '../core/state';
 import { useStore } from '../core/store';
-import { ConnectionBadge, QualityPicker } from './Widgets';
-import { Medal, PonchiAvatar, RiverArt } from './Art';
+import { FullscreenButton } from './Widgets';
+import { Icon, LiaAvatar, Medal, PonchiAvatar, RiverArt } from './Art';
 import { badgeInfo } from './Panels';
 
 export const startInfo = { resume: -1 };
 
 /* -------------------------------- Menú -------------------------------- */
+
+/** Ponchi interactivo: al pasar el cursor, tocarlo o enfocarlo con el teclado explica de qué trata el juego. */
+function PonchiGuide() {
+  const [hover, setHover] = useState(false);
+  const [pinned, setPinned] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const open = hover || pinned;
+
+  useEffect(() => {
+    if (!pinned) return;
+    const away = (e: PointerEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) setPinned(false);
+    };
+    const esc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setPinned(false);
+    };
+    document.addEventListener('pointerdown', away);
+    document.addEventListener('keydown', esc);
+    return () => {
+      document.removeEventListener('pointerdown', away);
+      document.removeEventListener('keydown', esc);
+    };
+  }, [pinned]);
+
+  return (
+    <div
+      className="guide"
+      ref={ref}
+      onPointerEnter={(e) => e.pointerType === 'mouse' && setHover(true)}
+      onPointerLeave={(e) => e.pointerType === 'mouse' && setHover(false)}
+    >
+      <button className="guide-btn bob" aria-expanded={open} aria-controls="guide-bubble" aria-label="Ponchi: ¿de qué trata el viaje?" onClick={() => setPinned(!pinned)}>
+        <PonchiAvatar size={92} talking={open} />
+      </button>
+      <span className="guide-hint">{open ? 'Soy Ponchi, tu guía' : 'Toca a Ponchi para conocer el viaje'}</span>
+      {open && (
+        <div className="guide-bubble fade-in" id="guide-bubble" role="note">
+          <div className="text-xs font-extrabold uppercase tracking-wider" style={{ color: 'var(--accent)' }}>
+            Ponchi
+          </div>
+          <p className="m-0 mt-1 leading-relaxed">
+            Navega en un barco, visita seis casas flotantes y descubre lo que los textos dicen entre líneas. Cada casa sube un poco la dificultad: de lo concreto a las ideas abstractas.
+          </p>
+        </div>
+      )}
+    </div>
+  );
+}
 
 export function Menu() {
   const [saved] = useState(hasSavedProgress());
@@ -42,43 +90,38 @@ export function Menu() {
     uiStore.set({ screen: progressStore.get().introDone ? 'game' : 'intro' });
   };
 
+  const tools: { icon: string; label: string; run: () => void }[] = [
+    { icon: 'gear', label: 'Ajustes', run: () => openOverlay({ type: 'settings' }) },
+    { icon: 'help', label: 'Ayuda', run: () => openOverlay({ type: 'help' }) },
+    { icon: 'chart', label: 'Informe', run: () => uiStore.set({ screen: 'report' }) },
+    { icon: 'info', label: 'Créditos', run: () => openOverlay({ type: 'credits' }) },
+  ];
+
   return (
     <div className="fixed inset-0 overflow-hidden" style={{ background: '#0b2a2b' }}>
       <RiverArt className="absolute inset-0 h-full w-full" />
       <div className="menu-shade absolute inset-0" />
+      <div className="menu-fs no-print">
+        <FullscreenButton labeled />
+      </div>
       <main className="scroll-y relative flex h-full flex-col text-white">
         <div className="menu-grid m-auto w-full max-w-[1180px] px-4 py-5 sm:px-8">
-          {/* Información: columna izquierda */}
+          {/* Título y guía interactiva */}
           <section className="menu-brand">
-            <div className="flex items-center gap-3">
-              <div className="bob shrink-0">
-                <PonchiAvatar size={58} />
-              </div>
-              <p className="m-0 text-xs font-extrabold uppercase tracking-[0.22em] sm:text-sm" style={{ color: 'var(--gold)' }}>
-                Comprensión inferencial · Grado 7.º
-              </p>
-            </div>
+            <PonchiGuide />
+            <p className="m-0 mt-2 text-xs font-extrabold uppercase tracking-[0.22em] sm:text-sm" style={{ color: 'var(--gold)' }}>
+              Comprensión inferencial · Grado 7.º
+            </p>
             <h1 className="menu-title serif m-0 font-black leading-[1.05]" style={{ textShadow: '0 4px 20px rgba(0,0,0,.55)' }}>
               Navegando entre Líneas
             </h1>
             <p className="m-0 text-lg font-semibold sm:text-2xl" style={{ textShadow: '0 2px 10px rgba(0,0,0,.6)' }}>
               lee, deduce e infiere
             </p>
-            <p className="menu-desc m-0 max-w-[540px] text-base leading-relaxed opacity-95">
-              Navega en barco, visita seis casas flotantes y descubre lo que los textos dicen entre líneas. Cada casa sube un poco la dificultad: de lo concreto a las ideas abstractas.
-            </p>
-            <ul className="menu-chips m-0 flex list-none flex-wrap gap-2 p-0">
-              {['6 casas · 6 niveles', 'Funciona sin internet', 'Voz y subtítulos', 'Accesible'].map((t) => (
-                <li key={t} className="menu-chip">
-                  {t}
-                </li>
-              ))}
-            </ul>
           </section>
 
-          {/* Acciones: columna derecha */}
+          {/* Acciones */}
           <aside className="menu-card" aria-label="Menú principal">
-            <ConnectionBadge />
             {saved && (
               <button className="btn btn-gold !min-h-[52px] text-lg" onClick={() => begin(false)}>
                 Continuar aventura{p.completedStations.length ? ` (${p.completedStations.length}/6)` : ''}
@@ -93,21 +136,17 @@ export function Menu() {
                 Confirmar: empezar de nuevo y borrar avance
               </button>
             )}
-            <div className="grid grid-cols-2 gap-2">
-              <button className="btn btn-ghost" onClick={() => openOverlay({ type: 'settings' })}>
-                Ajustes
-              </button>
-              <button className="btn btn-ghost" onClick={() => openOverlay({ type: 'help' })}>
-                Ayuda
-              </button>
-              <button className="btn btn-ghost" onClick={() => uiStore.set({ screen: 'report' })}>
-                Informe
-              </button>
-              <button className="btn btn-ghost" onClick={() => openOverlay({ type: 'credits' })}>
-                Créditos
-              </button>
+            <button className="btn btn-ghost !min-h-[52px] text-lg" onClick={() => openOverlay({ type: 'contents' })}>
+              <Icon name="library" size={20} /> Contenidos
+            </button>
+            <div className="menu-tools">
+              {tools.map((t) => (
+                <button key={t.label} className="tool" onClick={t.run}>
+                  <Icon name={t.icon} size={22} />
+                  {t.label}
+                </button>
+              ))}
             </div>
-            <QualityPicker />
           </aside>
 
           <footer className="menu-foot m-0 text-xs opacity-80">
@@ -171,24 +210,6 @@ export function Intro() {
         </div>
       </div>
     </div>
-  );
-}
-
-function LiaAvatar() {
-  return (
-    <svg width="84" height="84" viewBox="0 0 100 100" role="img" aria-label="Lía, la protagonista">
-      <circle cx="50" cy="50" r="48" fill="#ff6f91" opacity="0.3" />
-      <path d="M30 88 Q50 70 70 88 L70 100 L30 100Z" fill="#ff6f91" />
-      <rect x="44" y="66" width="12" height="12" fill="#f6cfae" />
-      <circle cx="50" cy="48" r="22" fill="#f6cfae" />
-      <path d="M26 48 Q24 22 50 22 Q76 22 74 48 Q66 34 50 34 Q34 34 26 48Z" fill="#5a3522" />
-      <circle cx="78" cy="44" r="7" fill="#5a3522" />
-      <circle cx="42" cy="50" r="2.6" fill="#1d1410" />
-      <circle cx="58" cy="50" r="2.6" fill="#1d1410" />
-      <path d="M42 60 Q50 67 58 60" stroke="#6b2b25" strokeWidth="2.5" fill="none" strokeLinecap="round" />
-      <circle cx="36" cy="58" r="3.5" fill="#e8908a" opacity="0.6" />
-      <circle cx="64" cy="58" r="3.5" fill="#e8908a" opacity="0.6" />
-    </svg>
   );
 }
 
