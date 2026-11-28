@@ -7,7 +7,6 @@ import { hudStore, openOverlay, progressStore, settingsStore, toast, uiStore } f
 import { useStore } from '../core/store';
 import { gameRef } from './gameRef';
 import { Icon, PonchiAvatar } from './Art';
-import { RiverMap } from './MapView';
 
 export const isTouchDevice = () =>
   typeof window !== 'undefined' && (window.matchMedia?.('(pointer: coarse)').matches || 'ontouchstart' in window);
@@ -52,93 +51,63 @@ export function ToastView() {
 export function Hud() {
   const hud = useStore(hudStore, (s) => s);
   const done = useStore(progressStore, (s) => s.completedStations.length);
-  const muted = useStore(settingsStore, (s) => s.muted);
   const navAssist = useStore(settingsStore, (s) => s.navAssist);
   const touch = isTouchDevice();
   const target = hud.targetStation < STATIONS.length ? STATIONS[hud.targetStation] : null;
 
   return (
     <div className="no-print pointer-events-none fixed inset-0 z-30 select-none">
-      {/* Objetivo */}
-      <div className="pointer-events-none absolute left-3 top-3 max-w-[min(440px,62vw)]">
+      {/* Objetivo: una sola tarjeta, sobria */}
+      <div className="pointer-events-none absolute left-3 top-3 max-w-[min(420px,calc(100vw-5rem))]">
         <div className="glass px-3 py-2">
-          <div className="text-[0.7rem] font-extrabold uppercase tracking-wider" style={{ color: 'var(--gold)' }}>
-            {target ? `Estación ${hud.targetStation + 1} de 6 · ${target.name}` : 'Viaje completado'}
+          <div className="flex items-center gap-2 text-[0.7rem] font-extrabold uppercase tracking-wider" style={{ color: 'var(--gold)' }}>
+            <span className="truncate">{target ? `Nivel ${hud.targetStation + 1} · ${target.name}` : 'Viaje completado'}</span>
+            <span className="ml-auto flex shrink-0 gap-1" aria-label={`${done} de 6 niveles completados`}>
+              {STATIONS.map((s, i) => (
+                <span key={s.id} className="h-1.5 w-3 rounded-full" style={{ background: i < done ? '#54d98a' : 'rgba(255,255,255,.3)' }} />
+              ))}
+            </span>
           </div>
           <div className="flex items-center gap-3">
             <div className="min-w-0 flex-1 text-[0.98rem] font-semibold leading-snug">{hud.objective || '…'}</div>
             {hud.bearing !== null && (
-              <div className="shrink-0 text-center" aria-hidden="true">
+              <div className="flex shrink-0 flex-col items-center" aria-hidden="true">
                 <div
-                  className="grid h-11 w-11 place-items-center rounded-full"
+                  className="grid h-10 w-10 place-items-center rounded-full"
                   style={{ background: 'rgba(31,166,160,.35)', transform: `rotate(${(-hud.bearing * 180) / Math.PI}deg)` }}
                 >
-                  <Icon name="arrow" size={26} />
+                  <Icon name="arrow" size={24} />
                 </div>
+                {hud.distance !== null && <span className="mt-0.5 text-[0.7rem] font-bold tabular-nums">{hud.distance} m</span>}
               </div>
             )}
-          </div>
-          {hud.distance !== null && (
-            <div className="mt-1 text-sm opacity-90">
-              Distancia: <b>{hud.distance} m</b>
-              {hud.mode === 'boat' ? ' por el río' : ''}
-            </div>
-          )}
-          <div className="mt-1 flex gap-1" aria-label={`${done} de 6 estaciones completadas`}>
-            {STATIONS.map((s, i) => (
-              <span key={s.id} className="h-1.5 flex-1 rounded-full" style={{ background: i < done ? '#54d98a' : 'rgba(255,255,255,.28)' }} />
-            ))}
           </div>
         </div>
       </div>
 
-      {/* Botones superiores */}
-      <div className="pointer-events-auto absolute right-3 top-3 flex flex-wrap justify-end gap-2">
-        <button className="iconbtn" aria-label="Repetir instrucción (H)" title="Repetir instrucción (H)" onClick={() => (speech.lastText ? speech.repeat() : gameRef.current?.speakObjective())}>
-          <Icon name="repeat" />
-        </button>
-        <button
-          className="iconbtn"
-          aria-label={muted ? 'Activar sonido' : 'Silenciar'}
-          title={muted ? 'Activar sonido' : 'Silenciar'}
-          onClick={() => settingsStore.set({ muted: !muted })}
-        >
-          <Icon name={muted ? 'mute' : 'sound'} />
-        </button>
-        <button className="iconbtn" aria-label="Bitácora (J)" title="Bitácora (J)" onClick={() => openOverlay({ type: 'journal' })}>
-          <Icon name="book" />
+      {/* Botones superiores: solo lo esencial */}
+      <div className="pointer-events-auto absolute right-3 top-3 flex flex-col gap-2 sm:flex-row">
+        <button className="iconbtn" aria-label="Escuchar la indicación (H)" title="Escuchar la indicación (H)" onClick={() => (speech.lastText ? speech.repeat() : gameRef.current?.speakObjective())}>
+          <Icon name="sound" />
         </button>
         <button className="iconbtn" aria-label="Mapa (M)" title="Mapa (M)" onClick={() => openOverlay({ type: 'map' })}>
           <Icon name="map" />
         </button>
-        <button className="iconbtn" aria-label="Ajustes (Esc)" title="Ajustes (Esc)" onClick={() => openOverlay({ type: 'settings' })}>
+        <button className="iconbtn" aria-label="Bitácora (J)" title="Bitácora (J)" onClick={() => openOverlay({ type: 'journal' })}>
+          <Icon name="book" />
+        </button>
+        <button className="iconbtn" aria-label="Ajustes y ayuda (Esc)" title="Ajustes y ayuda (Esc)" onClick={() => openOverlay({ type: 'settings' })}>
           <Icon name="gear" />
         </button>
-        <button className="iconbtn" aria-label="Ayuda y controles" title="Ayuda y controles" onClick={() => openOverlay({ type: 'help' })}>
-          <Icon name="help" />
-        </button>
       </div>
 
-      {/* Minimapa */}
-      <div className="pointer-events-auto absolute right-3 top-[72px] hidden h-[170px] w-[150px] overflow-hidden rounded-xl border-2 sm:block" style={{ borderColor: 'rgba(255,255,255,.5)' }}>
-        <button className="block h-full w-full" onClick={() => openOverlay({ type: 'map' })} aria-label="Abrir mapa grande">
-          <RiverMap />
-        </button>
-      </div>
-
-      {/* Panel de barco */}
+      {/* Panel de barco: velocidad sencilla */}
       {(hud.mode === 'boat' || hud.mode === 'docking') && (
-        <div className="pointer-events-auto absolute bottom-24 left-3 grid gap-2 sm:bottom-6">
-          <div className="glass px-3 py-2">
-            <div className="flex items-center gap-3">
-              <div className="text-3xl font-extrabold tabular-nums">{hud.speed}</div>
-              <div className="text-xs leading-tight opacity-80">
-                km/h
-                <br />
-                {hud.motorOn ? 'motor encendido' : 'motor apagado'}
-              </div>
-            </div>
-            <div className="mt-1 h-2 w-40 overflow-hidden rounded-full bg-white/20" aria-hidden="true">
+        <div className="pointer-events-auto absolute bottom-40 left-3 grid gap-2 sm:bottom-6">
+          <div className="glass flex items-center gap-2 px-3 py-1.5">
+            <div className="text-2xl font-extrabold tabular-nums">{hud.speed}</div>
+            <div className="text-xs leading-tight opacity-80">km/h</div>
+            <div className="ml-1 h-2 w-24 overflow-hidden rounded-full bg-white/20" aria-hidden="true">
               <div className="h-full rounded-full" style={{ width: `${Math.min(100, (hud.speed / 47) * 100)}%`, background: 'var(--gold)' }} />
             </div>
           </div>
@@ -158,33 +127,15 @@ export function Hud() {
 
       {/* Aviso de acción (escritorio) */}
       {hud.prompt && !touch && (
-        <div className="pointer-events-auto absolute bottom-24 left-1/2 -translate-x-1/2">
+        <div className="pointer-events-auto absolute bottom-10 left-1/2 -translate-x-1/2">
           <button
-            className={`glass fade-in flex items-center gap-3 px-4 py-2 ${hud.promptEnabled ? 'pulse' : 'opacity-80'}`}
+            className={`glass fade-in flex items-center gap-3 px-4 py-2.5 ${hud.promptEnabled ? 'pulse' : ''}`}
+            style={{ opacity: hud.promptEnabled ? 1 : 0.8 }}
             onClick={() => input.pressAction()}
-            disabled={!hud.promptEnabled}
           >
-            <span className="grid h-8 w-8 place-items-center rounded-lg text-base font-extrabold" style={{ background: hud.promptEnabled ? 'var(--gold)' : '#777', color: '#2b2118' }}>
-              E
-            </span>
+            <span className="grid h-8 w-8 place-items-center rounded-lg text-sm font-black" style={{ background: 'var(--gold)', color: '#2b2118' }}>E</span>
             <span className="text-base font-bold">{hud.prompt}</span>
           </button>
-        </div>
-      )}
-
-      {/* Pista de controles */}
-      {!touch && (
-        <div className="absolute bottom-3 left-3 hidden text-xs opacity-80 md:block" style={{ color: '#fff', textShadow: '0 1px 3px #000' }}>
-          {hud.mode === 'foot'
-            ? 'W A S D mover · Shift correr · arrastra para mirar · E acción · J bitácora · M mapa · H repetir'
-            : hud.mode === 'docked'
-              ? 'E acción · Q bajar al muelle · arrastra para mirar'
-              : 'W/↑ acelerar · S/↓ reversa · A D girar · Espacio frenar · E acción · T piloto asistido'}
-        </div>
-      )}
-      {!touch && hud.mode === 'foot' && (
-        <div className="absolute bottom-3 right-3 hidden text-xs opacity-70 md:block" style={{ color: '#fff', textShadow: '0 1px 3px #000' }}>
-          {hud.fps} fps
         </div>
       )}
     </div>
@@ -199,6 +150,7 @@ export function TouchControls() {
   const baseRef = useRef<HTMLDivElement>(null);
   const [knob, setKnob] = useState({ x: 0, y: 0 });
   const idRef = useRef<number | null>(null);
+  const [run, setRun] = useState(input.touchRun);
 
   const update = (e: React.PointerEvent) => {
     const el = baseRef.current;
@@ -261,6 +213,19 @@ export function TouchControls() {
             onPointerLeave={() => (input.touchBrake = false)}
           >
             Frenar
+          </button>
+        )}
+        {hud.mode === 'foot' && (
+          <button
+            className={`btn !min-h-[56px] !min-w-[84px] ${run ? 'btn-gold' : 'btn-ghost'}`}
+            aria-pressed={run}
+            style={{ touchAction: 'none', ...(run ? {} : { background: 'rgba(9,38,40,.7)' }) }}
+            onClick={() => {
+              input.touchRun = !run;
+              setRun(!run);
+            }}
+          >
+            <Icon name="arrow" size={18} /> Correr {run ? 'ON' : ''}
           </button>
         )}
         {hud.mode === 'docked' && (

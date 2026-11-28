@@ -1,4 +1,4 @@
-// Tipos compartidos del OVA "Sinú entre Líneas"
+// Tipos compartidos del OVA "Navegando entre Líneas"
 
 export type SkillId =
   | 'observacion'
@@ -96,6 +96,8 @@ interface Base {
   explanation: string;
   /** Texto para la voz del asistente */
   speak?: string;
+  /** Si se define, sustituye el modo de la misión para esta actividad (p. ej. calentamiento diagnóstico) */
+  mode?: 'diagnostic' | 'learn' | 'eval';
 }
 
 export interface ChoiceAct extends Base {
@@ -208,6 +210,8 @@ export interface StationTheme {
 
 export interface StationDef {
   id: number; // 0..5
+  /** Nivel de dificultad (1 = básico, 6 = complejo) */
+  level?: number;
   name: string;
   place: string;
   skill: SkillId;

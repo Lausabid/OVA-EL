@@ -14,15 +14,15 @@ export interface Character {
   dispose: () => void;
 }
 
-const SKIN = 0xc68863;
-const SKIN_D = 0xb5775a;
-const HAIR = 0x23150f;
-const SHIRT = 0xf2b632;
-const TRIM = 0x1fa6a0;
-const SHORTS = 0x3b4a8f;
-const SHOE = 0xf4f1ea;
-const SOLE = 0xd9443a;
-const BAG = 0x2f8f6b;
+const SKIN = 0xf6cfae;
+const SKIN_D = 0xe6ac8a;
+const HAIR = 0x5a3522;
+const SHIRT = 0xff6f91;
+const TRIM = 0xffffff;
+const SHORTS = 0x2f6fd0;
+const SHOE = 0xffffff;
+const SOLE = 0x2f6fd0;
+const BAG = 0xffc93c;
 
 export function createCharacter(): Character {
   const geos: THREE.BufferGeometry[] = [];
@@ -61,7 +61,7 @@ export function createCharacter(): Character {
   strap.rotation.z = 0.75;
   const bag = mesh(new THREE.BoxGeometry(0.14, 0.12, 0.06), BAG, torso, -0.17, 0.0, 0.03);
   bag.rotation.z = 0.15;
-  mesh(new THREE.BoxGeometry(0.05, 0.03, 0.065), 0xf2b632, torso, -0.17, 0.03, 0.031).rotation.z = 0.15;
+  mesh(new THREE.BoxGeometry(0.05, 0.03, 0.065), 0xff6f91, torso, -0.17, 0.03, 0.031).rotation.z = 0.15;
   // cuello
   mesh(new THREE.CylinderGeometry(0.035, 0.04, 0.07, 8), SKIN, torso, 0, 0.48, 0);
 
@@ -98,7 +98,7 @@ export function createCharacter(): Character {
   const pony = new THREE.Group();
   pony.position.set(0, 0.05, -0.14);
   head.add(pony);
-  mesh(new THREE.TorusGeometry(0.03, 0.01, 5, 8), 0xe0607e, pony, 0, 0, 0);
+  mesh(new THREE.TorusGeometry(0.03, 0.01, 5, 8), 0x2f6fd0, pony, 0, 0, 0);
   const tail = mesh(new THREE.CapsuleGeometry(0.04, 0.2, 4, 8), HAIR, pony, 0, -0.14, -0.03);
   tail.rotation.x = 0.25;
 
@@ -131,7 +131,7 @@ export function createCharacter(): Character {
     fore.position.y = -0.25;
     arm.add(fore);
     mesh(new THREE.CapsuleGeometry(0.04, 0.16, 4, 8), SKIN, fore, 0, -0.11, 0);
-    mesh(new THREE.TorusGeometry(0.043, 0.008, 4, 8), 0xe0607e, fore, 0, -0.04, 0).rotation.x = Math.PI / 2;
+    mesh(new THREE.TorusGeometry(0.043, 0.008, 4, 8), 0x2f6fd0, fore, 0, -0.04, 0).rotation.x = Math.PI / 2;
     mesh(new THREE.SphereGeometry(0.045, 8, 8), SKIN, fore, 0, -0.25, 0);
     return { arm, fore };
   };

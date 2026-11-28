@@ -1,4 +1,4 @@
-// Modelo del río Sinú: eje curvo, anchos, estaciones y altura del terreno.
+// Modelo del río: eje curvo, anchos, estaciones y altura del terreno.
 import * as THREE from 'three';
 import { clamp, fbm, smoothstep } from '../core/math';
 
@@ -35,6 +35,9 @@ export interface Nearest {
   s: number;
 }
 
+/** Escala del recorrido: casas ni muy lejos ni muy cerca (≈130 m entre una y otra) */
+const ROUTE_SCALE = 0.66;
+
 const CONTROL: [number, number][] = [
   [0, 70],
   [0, 0],
@@ -66,7 +69,7 @@ export class RiverModel {
   start!: Place;
 
   constructor() {
-    const curve = new THREE.CatmullRomCurve3(CONTROL.map(([x, z]) => new THREE.Vector3(x, 0, z)), false, 'centripetal');
+    const curve = new THREE.CatmullRomCurve3(CONTROL.map(([x, z]) => new THREE.Vector3(x * ROUTE_SCALE, 0, z * ROUTE_SCALE)), false, 'centripetal');
     const pts = curve.getSpacedPoints(RIVER_N - 1);
     for (let i = 0; i < RIVER_N; i++) {
       this.px[i] = pts[i].x;

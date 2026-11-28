@@ -7,16 +7,16 @@ export interface JournalPage {
 export const INTRO_PAGE: JournalPage = {
   title: 'Quién soy',
   summary: [
-    'Me llamo Lía, tengo 12 años y vivo en Montería, a orillas del río Sinú. Soy aprendiz de cronista del periódico de mi escuela.',
-    'Mi abuelo Eusebio, pescador y cronista del río, me encargó recorrer seis casas flotantes para reunir las páginas de su Cuaderno de Pistas.',
-    'Mi compañero de viaje es Ponchi, un ponche (capibara) muy curioso.',
+    'Me llamo Lía y soy aprendiz de cronista del periódico de mi escuela.',
+    'Mi abuelo Eusebio me encargó recorrer seis casas flotantes para reunir las páginas de su Cuaderno de Pistas.',
+    'Mi compañero de viaje es Ponchi, un capibara muy curioso.',
   ],
   strategies: ['Voy a buscar pistas antes de responder', 'Voy a justificar mis respuestas con el texto'],
 };
 
 export const JOURNAL: JournalPage[] = [
   {
-    title: 'Página 1 · Pistas y lo que sé',
+    title: 'Página 1 · Primeras pistas',
     summary: [
       'Lo explícito está escrito en el texto. Lo implícito se deduce.',
       'Inferir = pistas del texto + lo que ya sé → conclusión que puedo justificar.',
@@ -24,7 +24,7 @@ export const JOURNAL: JournalPage[] = [
     strategies: ['Subrayo lo que el texto dice', 'Busco al menos dos pistas', 'Conecto las pistas con lo que sé', 'Escribo: «Creo que… porque…»'],
   },
   {
-    title: 'Página 2 · Emociones e intenciones',
+    title: 'Página 2 · Gestos y emociones',
     summary: [
       'Los gestos, las acciones y los silencios muestran emociones.',
       'La intención es lo que el personaje quiere lograr; la motivación es la razón por la que actúa.',
@@ -32,7 +32,7 @@ export const JOURNAL: JournalPage[] = [
     strategies: ['Observo qué hace y qué no dice el personaje', 'Pienso qué pasó antes', 'Nombro la emoción y la pista que la muestra'],
   },
   {
-    title: 'Página 3 · Huellas, causas y consecuencias',
+    title: 'Página 3 · Huellas de lo ocurrido',
     summary: [
       'Causa: por qué ocurre algo. Consecuencia: lo que ocurre después.',
       'Conectores: porque, debido a, por eso, entonces, así que.',
@@ -50,7 +50,7 @@ export const JOURNAL: JournalPage[] = [
     strategies: ['Pruebo si lo literal encaja con la situación', 'Miro quién habla y a quién', 'Explico el significado con una pista'],
   },
   {
-    title: 'Página 5 · Voces del Sinú',
+    title: 'Página 5 · Voces y perspectivas',
     summary: [
       'Hecho: se puede comprobar. Opinión: valoración personal.',
       'Intención comunicativa: informar, convencer, entretener, advertir.',
@@ -59,7 +59,7 @@ export const JOURNAL: JournalPage[] = [
     strategies: ['Pregunto: ¿se puede comprobar?', 'Identifico qué busca el texto', 'Comparo desde dónde habla cada voz'],
   },
   {
-    title: 'Página 6 · El horizonte de las palabras',
+    title: 'Página 6 · El horizonte',
     summary: [
       'Una inferencia fuerte integra pistas de varias partes del texto.',
       'Siempre la justifico: qué infiero, por qué y con qué evidencias.',

@@ -53,8 +53,8 @@ export class Water {
         THREE.UniformsLib.fog,
         {
           uTime: { value: 0 },
-          uDeep: { value: new THREE.Color(0x2c7c70) },
-          uShallow: { value: new THREE.Color(0x8da266) },
+          uDeep: { value: new THREE.Color(0x1aa3b8) },
+          uShallow: { value: new THREE.Color(0x74dcc4) },
           uSky: { value: new THREE.Color(0xbfe3f0) },
           uSun: { value: new THREE.Vector3(0.4, 0.8, 0.3) },
         },
@@ -231,12 +231,12 @@ interface EnvKey {
 }
 
 const KEYS: EnvKey[] = [
-  { u: 0.0, top: 0x4a90d9, bottom: 0xcfe8ee, fog: 0xd3e8e6, sun: 0xfff0cf, sunInt: 2.1, hemiSky: 0xbfe0ff, hemiGround: 0x5b6b3c, hemiInt: 0.95, elev: 0.62, deep: 0x2c7c70, shallow: 0x8da266 },
-  { u: 0.25, top: 0x2f86e0, bottom: 0xb2dcf0, fog: 0xc9e4ee, sun: 0xfff4dc, sunInt: 2.4, hemiSky: 0xc4e4ff, hemiGround: 0x5b6b3c, hemiInt: 1.0, elev: 0.85, deep: 0x27766d, shallow: 0x86a064 },
-  { u: 0.5, top: 0x2e7fdc, bottom: 0xbfe4f5, fog: 0xd2e9f2, sun: 0xfff7e6, sunInt: 2.5, hemiSky: 0xc4e4ff, hemiGround: 0x5e6c3c, hemiInt: 1.0, elev: 1.0, deep: 0x2a7a72, shallow: 0x8aa266 },
-  { u: 0.68, top: 0x4a86c8, bottom: 0xf0d9a8, fog: 0xe8dcc0, sun: 0xffdca0, sunInt: 2.2, hemiSky: 0xffe6c0, hemiGround: 0x6a5c38, hemiInt: 0.9, elev: 0.6, deep: 0x2d7468, shallow: 0x9aa460 },
-  { u: 0.82, top: 0x5a78b8, bottom: 0xf5b06a, fog: 0xf0c79a, sun: 0xffb070, sunInt: 1.9, hemiSky: 0xffd2a0, hemiGround: 0x6a4c30, hemiInt: 0.85, elev: 0.3, deep: 0x2c6a62, shallow: 0xa09a5c },
-  { u: 1.0, top: 0x3b4a9a, bottom: 0xff8a4a, fog: 0xf2a070, sun: 0xff7a3a, sunInt: 1.6, hemiSky: 0xffb890, hemiGround: 0x5a3c2c, hemiInt: 0.8, elev: 0.14, deep: 0x2a5a5c, shallow: 0xa58a58 },
+  { u: 0.0, top: 0x2f9bf0, bottom: 0xcdeefc, fog: 0xcdeffa, sun: 0xfff4d8, sunInt: 2.3, hemiSky: 0xcdeaff, hemiGround: 0x8cc86a, hemiInt: 1.15, elev: 0.66, deep: 0x1aa3b8, shallow: 0x74dcc4 },
+  { u: 0.25, top: 0x2a95f0, bottom: 0xc2eafc, fog: 0xc8edfa, sun: 0xfff6e0, sunInt: 2.5, hemiSky: 0xd2ecff, hemiGround: 0x8cc86a, hemiInt: 1.15, elev: 0.85, deep: 0x16a0b8, shallow: 0x72dcc2 },
+  { u: 0.5, top: 0x2a8ff0, bottom: 0xc8eefc, fog: 0xd0f0fa, sun: 0xfffaf0, sunInt: 2.6, hemiSky: 0xd2ecff, hemiGround: 0x92cc6e, hemiInt: 1.15, elev: 1.0, deep: 0x18a6bc, shallow: 0x7ae0c8 },
+  { u: 0.68, top: 0x4796e0, bottom: 0xfbe6b8, fog: 0xf5ecd0, sun: 0xffe2a8, sunInt: 2.35, hemiSky: 0xffeccc, hemiGround: 0x9ac870, hemiInt: 1.05, elev: 0.62, deep: 0x1c9eb0, shallow: 0x86dcbc },
+  { u: 0.82, top: 0x5c88d0, bottom: 0xffcf96, fog: 0xf8dcb8, sun: 0xffc080, sunInt: 2.05, hemiSky: 0xffdcb4, hemiGround: 0x9cc06c, hemiInt: 1.0, elev: 0.36, deep: 0x2098ac, shallow: 0x94d8b4 },
+  { u: 1.0, top: 0x4c68c0, bottom: 0xffb27a, fog: 0xfac8a0, sun: 0xffa060, sunInt: 1.8, hemiSky: 0xffc8a0, hemiGround: 0x94b868, hemiInt: 0.95, elev: 0.2, deep: 0x2490a8, shallow: 0x9ed2ae },
 ];
 
 const _a = new THREE.Color();
@@ -261,7 +261,7 @@ export class Environment {
     q: QualityCfg,
   ) {
     this.sun = new THREE.DirectionalLight(0xffffff, 2);
-    this.hemi = new THREE.HemisphereLight(0xbfe0ff, 0x5b6b3c, 1);
+    this.hemi = new THREE.HemisphereLight(0xcdeaff, 0x8cc86a, 1.1);
     this.fog = new THREE.Fog(0xd3e8e6, q.fogNear, q.fogFar);
     scene.fog = this.fog;
     scene.add(this.sun, this.sun.target, this.hemi);

@@ -3,7 +3,7 @@ import { EXTRA_BADGES, SKILLS } from '../core/skills';
 import { INTRO_PAGE, JOURNAL } from '../content/journal';
 import { MEN_REFERENCES, REDA, STATION_CURRICULUM } from '../content/curriculum';
 import { STATIONS } from '../content/stations';
-import { closeOverlay, progressStore, resetProgress, settingsStore, toggleChecklist, uiStore } from '../core/state';
+import { closeOverlay, openOverlay, progressStore, resetProgress, settingsStore, toggleChecklist, uiStore } from '../core/state';
 import { speech } from '../core/speech';
 import { useStore } from '../core/store';
 import { Medal } from './Art';
@@ -64,7 +64,7 @@ export function Journal() {
             <h4 className="mb-1 mt-3 font-extrabold">Mis inferencias escritas</h4>
             {stationActs.map((a) => (
               <p key={a.id} className="card my-1 italic">
-                {p.writings[a.id] ? `«${p.writings[a.id]}»` : 'Aún no has escrito en esta estación.'}
+                {p.writings[a.id] ? `«${p.writings[a.id]}»` : 'Aún no has escrito en este nivel.'}
               </p>
             ))}
           </>
@@ -174,6 +174,9 @@ export function SettingsPanel({ inGame }: { inGame: boolean }) {
         <button className="btn btn-primary" onClick={() => closeOverlay()}>
           Volver
         </button>
+        <button className="btn" onClick={() => openOverlay({ type: 'help' })}>
+          Ayuda y controles
+        </button>
         {inGame && (
           <button className="btn" onClick={() => uiStore.set({ screen: 'menu', overlay: null })}>
             Menú principal (el progreso ya está guardado)
@@ -206,7 +209,7 @@ export function HelpPanel() {
   return (
     <div className="grid gap-4">
       <p className="m-0">
-        Eres Lía, aprendiz de cronista. Navega por el río Sinú, visita seis casas flotantes y resuelve desafíos de lectura para unir las páginas del Cuaderno de Pistas. <b>No hay tiempo límite ni se evalúa tu pericia como navegante.</b>
+        Eres Lía, aprendiz de cronista. Navega en barco, visita seis casas flotantes y cumple una misión de lectura en cada una para reunir las páginas del Cuaderno de Pistas. Los niveles suben poco a poco. <b>No hay tiempo límite ni se evalúa tu pericia como navegante.</b>
       </p>
       <div className="grid gap-3 md:grid-cols-2">
         <div className="card">
@@ -216,7 +219,7 @@ export function HelpPanel() {
               <b>W A S D</b> o flechas: caminar / acelerar y girar el barco.
             </li>
             <li>
-              <b>Shift</b>: correr. <b>Espacio</b>: frenar el barco.
+              <b>Shift</b>: correr (más rápido). <b>Espacio</b>: frenar el barco.
             </li>
             <li>
               <b>Arrastrar con el ratón</b>: mover la cámara. <b>Rueda</b>: acercar o alejar.
@@ -228,14 +231,15 @@ export function HelpPanel() {
               <b>Q</b>: bajar del barco atracado. <b>T</b>: piloto asistido (si lo activas).
             </li>
             <li>
-              <b>J</b> bitácora · <b>M</b> mapa · <b>H</b> repetir instrucción · <b>Esc</b> ajustes.
+              <b>J</b> bitácora · <b>M</b> mapa · <b>H</b> escuchar la indicación · <b>Esc</b> ajustes.
             </li>
           </ul>
         </div>
         <div className="card">
           <h3 className="m-0 mb-1 font-extrabold">Pantalla táctil</h3>
           <ul className="m-0 list-disc pl-5 text-sm leading-relaxed">
-            <li>Joystick izquierdo: caminar o conducir.</li>
+            <li>Joystick izquierdo: caminar o conducir. Empújalo al máximo para correr.</li>
+            <li>Botón «Correr»: mantiene el paso rápido.</li>
             <li>Arrastra en cualquier parte libre para girar la cámara.</li>
             <li>Botón dorado: acción contextual. Botón «Frenar» a bordo.</li>
           </ul>
@@ -246,8 +250,8 @@ export function HelpPanel() {
         <ol className="m-0 list-decimal pl-5 text-sm leading-relaxed">
           <li>Camina al muelle, desamarra el barco, súbete y enciende el motor.</li>
           <li>Sigue la ruta luminosa y el indicador de distancia hasta la casa marcada con una columna de luz.</li>
-          <li>Reduce la velocidad y atraca; desembarca y completa los tres puestos de la casa en orden.</li>
-          <li>Regresa al barco y zarpa. No se puede pasar de largo una estación sin completarla.</li>
+          <li>Reduce la velocidad y atraca; desembarca, entra a la casa y abre la misión que brilla.</li>
+          <li>Regresa al barco y zarpa. No se puede pasar de largo una casa sin completar su misión.</li>
         </ol>
       </div>
       <button className="btn btn-primary w-fit" onClick={() => closeOverlay()}>
@@ -326,7 +330,7 @@ export function CreditsPanel() {
         <ul className="mt-2 grid list-none gap-1 p-0 text-sm">
           {STATIONS.map((s) => (
             <li key={s.id}>
-              <b>Estación {s.id + 1}:</b> {STATION_CURRICULUM[s.id]}
+              <b>Nivel {s.id + 1}:</b> {STATION_CURRICULUM[s.id]}
             </li>
           ))}
         </ul>

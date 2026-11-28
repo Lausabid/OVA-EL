@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { speech } from '../core/speech';
-import { uiStore } from '../core/state';
+import { progressStore, uiStore } from '../core/state';
 import { useStore } from '../core/store';
 import { Game } from '../engine/Game';
 import { river } from '../engine/river';
@@ -20,7 +20,7 @@ export function GameView({ resume }: { resume: number }) {
     try {
       g = new Game(ref.current!, resume);
       gameRef.current = g;
-      if (location.search.includes('debug')) { (window as unknown as { __game: Game }).__game = g; (window as unknown as { __river: typeof river }).__river = river; (window as unknown as { __ui: typeof uiStore }).__ui = uiStore; }
+      if (location.search.includes('debug')) { (window as unknown as { __game: Game }).__game = g; (window as unknown as { __river: typeof river }).__river = river; (window as unknown as { __ui: typeof uiStore }).__ui = uiStore; (window as unknown as { __progress: typeof progressStore }).__progress = progressStore; }
       g.start();
     } catch (e) {
       failed.current = e instanceof Error ? e.message : String(e);
@@ -37,8 +37,8 @@ export function GameView({ resume }: { resume: number }) {
     const t = window.setTimeout(() => {
       speech.say(
         resume < 0
-          ? 'Estamos en tierra firme, junto al muelle. Camina hacia la luz dorada, desamarra el barco y sube a bordo.'
-          : 'Retomamos tu viaje desde la última casa. Cuando quieras, zarpa hacia la siguiente estación.',
+          ? 'Camina hacia la luz dorada, desamarra el barco y sube a bordo.'
+          : 'Retomamos tu viaje. Zarpa hacia la siguiente casa.',
         'Ponchi',
         true,
       );
@@ -48,7 +48,7 @@ export function GameView({ resume }: { resume: number }) {
 
   return (
     <div className="fixed inset-0 bg-black">
-      <canvas ref={ref} className="block h-full w-full" style={{ touchAction: 'none' }} aria-label="Escena 3D del río Sinú" />
+      <canvas ref={ref} className="block h-full w-full" style={{ touchAction: 'none' }} aria-label="Escena 3D del viaje en barco" />
       {ready && <Hud />}
       {ready && isTouchDevice() && <TouchControls />}
       {!ready && (
@@ -62,7 +62,7 @@ export function GameView({ resume }: { resume: number }) {
               </>
             ) : (
               <>
-                <div className="text-lg font-extrabold">Cargando el río Sinú…</div>
+                <div className="text-lg font-extrabold">Preparando el viaje…</div>
                 <div className="mt-3 h-3 overflow-hidden rounded-full bg-white/20" role="progressbar" aria-valuenow={Math.round(loading * 100)} aria-valuemin={0} aria-valuemax={100}>
                   <div className="h-full rounded-full transition-all" style={{ width: `${Math.max(6, loading * 100)}%`, background: 'var(--gold)' }} />
                 </div>

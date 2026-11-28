@@ -37,7 +37,7 @@ export const SKILLS: SkillInfo[] = [
     id: 'perspectiva',
     name: 'Diferenciar hechos, opiniones, intenciones y perspectivas',
     short: 'Hechos, opiniones y perspectivas',
-    badge: 'Voz del Sinú',
+    badge: 'Voz del Texto',
     badgeDesc: 'Distingues datos de opiniones y reconoces desde dónde habla cada voz.',
     color: '#a073d9',
   },
@@ -54,7 +54,7 @@ export const SKILLS: SkillInfo[] = [
 export const skillById = (id: SkillId) => SKILLS.find((s) => s.id === id)!;
 
 export const EXTRA_BADGES = [
-  { id: 'diagnostico', name: 'Primera mirada', desc: 'Completaste el diagnóstico inicial sin ayudas.' },
+  { id: 'diagnostico', name: 'Primera mirada', desc: 'Completaste el calentamiento inicial sin ayudas.' },
   { id: 'perseverante', name: 'Perseverante', desc: 'Lograste una actividad después de reintentarla.' },
-  { id: 'capitan', name: 'Capitán del Sinú', desc: 'Visitaste las seis casas flotantes y terminaste el viaje.' },
+  { id: 'capitan', name: 'Capitán del Viaje', desc: 'Visitaste las seis casas flotantes y terminaste el viaje.' },
 ];

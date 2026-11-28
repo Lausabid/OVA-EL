@@ -8,6 +8,8 @@ class Input {
   zoom = 0;
   private actionQ = false;
   touchBrake = false;
+  /** Botón «Correr» táctil (se mantiene activo hasta volver a tocarlo) */
+  touchRun = false;
   enabled = true;
   private attached = false;
 
@@ -66,7 +68,8 @@ class Input {
   }
 
   get run() {
-    return this.keys.has('shift');
+    // Shift, botón táctil, o joystick empujado casi al máximo
+    return this.keys.has('shift') || this.touchRun || Math.hypot(this.joy.x, this.joy.y) > 0.9;
   }
   get brake() {
     return this.enabled && (this.keys.has(' ') || this.touchBrake);

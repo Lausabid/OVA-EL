@@ -1,4 +1,4 @@
-// Ponchi: compañero capibara (llamado «ponche» en Córdoba) que sigue a la protagonista.
+// Ponchi: compañero capibara que sigue a la protagonista.
 import * as THREE from 'three';
 import { damp } from '../core/math';
 import { mat } from './assets';

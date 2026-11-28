@@ -20,16 +20,16 @@ export const MEN_REFERENCES = [
 ];
 
 export const STATION_CURRICULUM: Record<number, string> = {
-  0: 'Información explícita e implícita; uso del contexto para inferir (DBA Lenguaje V.2 · grado 7.º).',
-  1: 'Lenguaje gestual y corporal en la construcción del sentido; intención y emociones (DBA Lenguaje V.2 · grado 7.º).',
-  2: 'Organización secuencial de ideas, relaciones causa–efecto y reconstrucción de sucesos (EBC Lenguaje, comprensión e interpretación textual).',
-  3: 'Significado de palabras y expresiones según el contexto; dichos populares (DBA Lenguaje V.2 · grado 7.º).',
-  4: 'Intención comunicativa, voces del texto y comparación de textos (DBA Lenguaje V.2 · grado 7.º).',
-  5: 'Inferencia integrada y justificada con evidencias textuales (EBC Lenguaje y DBA Lenguaje V.2).',
+  0: 'Nivel 1 · Información explícita e implícita; uso de pistas del texto para inferir (DBA Lenguaje V.2 · grado 7.º).',
+  1: 'Nivel 2 · Lenguaje gestual y corporal en la construcción del sentido; intención y emociones (DBA Lenguaje V.2 · grado 7.º).',
+  2: 'Nivel 3 · Organización secuencial de ideas, relaciones causa–efecto y reconstrucción de sucesos (EBC Lenguaje, comprensión e interpretación textual).',
+  3: 'Nivel 4 · Significado de palabras y expresiones según el contexto; dichos populares, metáforas y poesía (DBA Lenguaje V.2 · grado 7.º).',
+  4: 'Nivel 5 · Intención comunicativa, voces del texto y comparación de textos (DBA Lenguaje V.2 · grado 7.º).',
+  5: 'Nivel 6 · Inferencia integrada y justificada con evidencias textuales (EBC Lenguaje y DBA Lenguaje V.2).',
 };
 
 export const REDA = {
-  titulo: 'Sinú entre Líneas: navega, descubre e infiere',
+  titulo: 'Navegando entre Líneas: lee, deduce e infiere',
   tipoRecurso: 'Objeto Virtual de Aprendizaje (OVA) · videojuego educativo 3D',
   autor: 'Lausabid Polo Romero',
   institucion: 'Universidad de Córdoba (Colombia)',
@@ -38,12 +38,12 @@ export const REDA = {
   area: 'Lenguaje · Comprensión lectora inferencial',
   poblacion: 'Estudiantes de 12 a 13 años (grado séptimo)',
   descripcion:
-    'Juego educativo en tercera persona para fortalecer la comprensión inferencial y el paso del pensamiento concreto al abstracto, mediante la navegación del río Sinú y seis casas flotantes con actividades interactivas.',
-  palabrasClave: ['comprensión lectora', 'inferencia', 'pensamiento abstracto', 'río Sinú', 'Córdoba', 'videojuego educativo', 'Three.js'],
+    'Juego educativo en tercera persona para fortalecer la comprensión inferencial y el paso del pensamiento concreto al abstracto, mediante la navegación por un río y seis casas flotantes con misiones de dificultad creciente.',
+  palabrasClave: ['comprensión lectora', 'inferencia', 'pensamiento abstracto', 'literatura', 'lenguaje', 'videojuego educativo', 'Three.js'],
   formato: 'text/html · aplicación web (React, TypeScript, Vite, Three.js)',
   requisitosTecnicos: 'Navegador moderno con WebGL2. Funciona sin conexión después de la primera carga (PWA).',
   licencia: 'CC BY-NC-SA 4.0',
   licenciaUrl: 'https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es',
   identificadorRepositorio: 'Pendiente de asignación por el repositorio institucional',
-  version: '1.0.0',
+  version: '1.1.0',
 };

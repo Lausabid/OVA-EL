@@ -1,4 +1,5 @@
-// Líneas de diálogo con variantes (se evita repetir la misma dos veces seguidas)
+// Líneas de diálogo con variantes (se evita repetir la misma dos veces seguidas).
+// Tono sobrio: Ponchi no elogia ni consuela; solo orienta.
 
 const last: Record<string, number> = {};
 
@@ -11,72 +12,33 @@ export function pick(key: keyof typeof LINES): string {
 }
 
 export const LINES = {
-  correct: [
-    '¡Eso es! Tu inferencia tiene evidencias.',
-    'Muy bien, cada pista encajó en su lugar.',
-    '¡Excelente! Eso es leer entre líneas.',
-    'Correcto. Se nota que miraste con atención.',
-  ],
-  wrong: [
-    'Casi. Revisa de nuevo las pistas y prueba otra vez.',
-    'Todavía no. Mira qué parte del texto apoya tu idea.',
-    'No pasa nada, equivocarse ayuda a aprender. Inténtalo de nuevo.',
-    'Aún falta. Pide una pista si la necesitas.',
-  ],
-  recorded: [
-    'Respuesta registrada. Sigamos.',
-    'Anotado. Vamos con la siguiente.',
-    'Listo, guardé tu respuesta.',
-  ],
-  hintOffer: [
-    '¿Quieres una pista? Estoy aquí.',
-    'Si te atascas, puedo darte una pista.',
-  ],
-  reveal: [
-    'Veamos juntos la respuesta y por qué es así.',
-    'Te muestro la solución con su explicación; la usaremos para aprender.',
-  ],
-  navStart: [
-    'Sigue las flechas luminosas del agua: te llevan a la próxima casa.',
-    'La ruta brillante marca el camino; yo te aviso cuando estemos cerca.',
-  ],
-  navNear: [
-    'Ya casi llegamos. Reduce la velocidad para atracar.',
-    'Se ve el muelle. Baja la velocidad y pulsa la acción para atracar.',
-  ],
-  barrier: [
-    'No podemos pasar de largo: esa casa guarda algo que necesitamos antes de seguir.',
-    'Aún no. Primero debemos completar la casa de esta estación.',
-  ],
-  bank: [
-    'Cuidado con la orilla; mantente en el centro del río.',
-    'Eso fue cerca de la orilla. Sin prisa, el río no se va a ir.',
-  ],
-  stationDoneLeave: [
-    'Casa completada. Cuando quieras, vuelve al barco y zarpamos.',
-    'Hemos terminado aquí. Regresemos al barco.',
-  ],
+  correct: ['Correcto. Pasa a la siguiente.', 'Correcto. Continúa.'],
+  wrong: ['Inténtalo de nuevo.', 'Revisa el texto e inténtalo de nuevo.'],
+  recorded: ['Respuesta registrada.', 'Anotado. Sigue.'],
+  hintOffer: ['Puedes pedir una pista.'],
+  reveal: ['Esta es la solución y su explicación.'],
+  navStart: ['Sigue las flechas luminosas del agua.'],
+  navNear: ['Ya casi llegas. Baja la velocidad para atracar.'],
+  barrier: ['Primero completa la misión de la casa.'],
+  bank: ['Mantente en el centro del río.'],
+  stationDoneLeave: ['Misión cumplida. Vuelve al barco para zarpar.'],
 } as const;
 
 export const INTRO_PANELS: { speaker: string; text: string }[] = [
   {
     speaker: 'Lía',
-    text: 'Me llamo Lía, tengo doce años y vivo en Montería, a orillas del río Sinú, en Córdoba. Este año me nombraron aprendiz de cronista del periódico de mi escuela.',
-  },
-  {
-    speaker: 'Lía',
-    text: 'Mi abuelo Eusebio, pescador y cronista del río, me dejó una misión: recorrer seis casas flotantes y reunir las páginas de su Cuaderno de Pistas para la crónica de la Feria del Río.',
+    text: 'Soy Lía, aprendiz de cronista. Mi abuelo Eusebio me encargó reunir las páginas de su Cuaderno de Pistas, escondidas en seis casas flotantes.',
   },
   {
     speaker: 'Ponchi',
-    text: 'Yo soy Ponchi, un ponche, como llaman aquí a los capibaras. Seré tu compañero: te guiaré, te daré pistas y celebraré tus aciertos.',
+    text: 'Yo soy Ponchi, un capibara. Te acompaño durante el viaje.',
   },
   {
     speaker: 'Ponchi',
-    text: 'En este viaje aprenderás a inferir: descubrir lo que un texto sugiere sin decirlo, usando pistas y lo que ya sabes. Primero veremos cómo lees hoy, sin ayuda; luego practicaremos; y al final lo comprobarás con textos nuevos.',
+    text: 'En cada casa hay una misión de lectura. Debes inferir: descubrir lo que un texto sugiere sin decirlo. Las primeras son sencillas y poco a poco se complican.',
   },
   {
     speaker: 'Ponchi',
-    text: 'Para navegar no necesitas ser veloz: nadie te califica por eso. Camina hasta el muelle, desamarra el barco, enciende el motor y sigue la ruta luminosa. ¡Zarpemos!',
+    text: 'Camina al muelle, desamarra el barco, enciende el motor y sigue la ruta luminosa. Para ir más rápido, mantén Shift o toca el botón Correr.',
   },
 ];

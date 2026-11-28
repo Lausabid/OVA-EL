@@ -1,7 +1,7 @@
 {
-  "name": "Sinú entre Líneas: navega, descubre e infiere",
-  "short_name": "Sinú entre Líneas",
-  "description": "Videojuego educativo 3D para fortalecer la comprensión inferencial navegando el río Sinú (Córdoba, Colombia).",
+  "name": "Navegando entre Líneas: lee, deduce e infiere",
+  "short_name": "Entre Líneas",
+  "description": "Videojuego educativo 3D para fortalecer la comprensión inferencial navegando entre casas flotantes (grado 7.º).",
   "lang": "es-CO",
   "start_url": "./",
   "scope": "./",

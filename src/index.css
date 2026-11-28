@@ -196,6 +196,7 @@ html.hc .iconbtn {
 }
 
 .reading {
+  white-space: pre-line;
   font-family: Georgia, "Times New Roman", serif;
   line-height: 1.7;
   background: var(--paper2);
@@ -323,4 +324,9 @@ input[type="range"] {
   .no-print {
     display: none !important;
   }
+}
+
+/* Botones táctiles sobre la escena: fondo oscuro suave para buen contraste */
+.btn-ghost {
+  background-color: rgba(9, 38, 40, 0.38);
 }

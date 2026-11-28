@@ -53,17 +53,17 @@ export function Menu() {
         </div>
         <div>
           <p className="m-0 text-sm font-extrabold uppercase tracking-[0.3em]" style={{ color: 'var(--gold)' }}>
-            Objeto Virtual de Aprendizaje · Comprensión inferencial
+            Comprensión inferencial · Grado 7.º
           </p>
           <h1 className="serif m-0 mt-1 text-5xl font-black leading-tight md:text-6xl" style={{ textShadow: '0 4px 20px rgba(0,0,0,.6)' }}>
-            Sinú entre Líneas
+            Navegando entre Líneas
           </h1>
           <p className="m-0 mt-1 text-xl font-semibold md:text-2xl" style={{ textShadow: '0 2px 10px rgba(0,0,0,.6)' }}>
-            navega, descubre e infiere
+            lee, deduce e infiere
           </p>
         </div>
         <p className="m-0 max-w-[620px] text-base opacity-95">
-          Recorre el río Sinú en Córdoba, visita seis casas flotantes y aprende a descubrir lo que los textos dicen entre líneas. Para estudiantes de 12 a 13 años.
+          Navega en barco, visita seis casas flotantes y descubre lo que los textos dicen entre líneas.
         </p>
         <div className="grid w-[min(380px,92vw)] gap-3">
           {saved && (
@@ -175,12 +175,12 @@ export function Intro() {
 function LiaAvatar() {
   return (
     <svg width="84" height="84" viewBox="0 0 100 100" role="img" aria-label="Lía, la protagonista">
-      <circle cx="50" cy="50" r="48" fill="#f2b632" opacity="0.3" />
-      <path d="M30 88 Q50 70 70 88 L70 100 L30 100Z" fill="#f2b632" />
-      <rect x="44" y="66" width="12" height="12" fill="#c68863" />
-      <circle cx="50" cy="48" r="22" fill="#c68863" />
-      <path d="M26 48 Q24 22 50 22 Q76 22 74 48 Q66 34 50 34 Q34 34 26 48Z" fill="#23150f" />
-      <circle cx="78" cy="44" r="7" fill="#23150f" />
+      <circle cx="50" cy="50" r="48" fill="#ff6f91" opacity="0.3" />
+      <path d="M30 88 Q50 70 70 88 L70 100 L30 100Z" fill="#ff6f91" />
+      <rect x="44" y="66" width="12" height="12" fill="#f6cfae" />
+      <circle cx="50" cy="48" r="22" fill="#f6cfae" />
+      <path d="M26 48 Q24 22 50 22 Q76 22 74 48 Q66 34 50 34 Q34 34 26 48Z" fill="#5a3522" />
+      <circle cx="78" cy="44" r="7" fill="#5a3522" />
       <circle cx="42" cy="50" r="2.6" fill="#1d1410" />
       <circle cx="58" cy="50" r="2.6" fill="#1d1410" />
       <path d="M42 60 Q50 67 58 60" stroke="#6b2b25" strokeWidth="2.5" fill="none" strokeLinecap="round" />
@@ -211,7 +211,7 @@ export function Report() {
           <PonchiAvatar size={64} />
           <div className="min-w-0 flex-1">
             <h1 className="serif m-0 text-3xl font-black">Informe de resultados</h1>
-            <p className="m-0 text-sm opacity-80">Sinú entre Líneas · {complete ? 'Viaje completo' : 'Informe parcial: aún no terminas todas las estaciones'}</p>
+            <p className="m-0 text-sm opacity-80">Navegando entre Líneas · {complete ? 'Viaje completo' : 'Informe parcial: aún no terminas todos los niveles'}</p>
           </div>
           <div className="no-print flex gap-2">
             <button className="btn" onClick={() => window.print()}>
@@ -291,7 +291,7 @@ export function Report() {
                       {s.final.items > 0 && s.final.firstTry < s.final.items ? 'En la evaluación final no acertaste al primer intento todas las actividades de esta habilidad. ' : ''}
                       {s.practice.revealed > 0 ? 'Necesitaste ver la solución explicada en alguna práctica. ' : ''}
                       {s.practice.hints >= 3 ? 'Usaste varias pistas. ' : ''}
-                      Vuelve a leer la página de la bitácora de la estación {STATIONS.findIndex((st) => st.skill === s.skill) + 1} y repite la estrategia: pistas del texto + lo que sé = inferencia justificada.
+                      Vuelve a leer la página de la bitácora del nivel {STATIONS.findIndex((st) => st.skill === s.skill) + 1} y repite la estrategia: pistas del texto + lo que sé = inferencia justificada.
                     </span>
                   </li>
                 );
@@ -345,15 +345,12 @@ function Big({ label, value }: { label: string; value: string | number }) {
 
 const ENDING = [
   'Lía abrió el Cuaderno de Pistas. Las seis páginas estaban completas, y en cada una había una pista, una duda y una respuesta que ella misma había justificado.',
-  'En el muelle, el abuelo Eusebio la esperaba con el capote amarillo y una sonrisa. «El río hoy habla bajito», dijo, «pero tú ya sabes leer lo que no dice».',
-  'Ponchi se acomodó junto a la hamaca. La crónica del río estaba lista: no la escribió un solo narrador, sino alguien que aprendió a leer entre líneas.',
+  'En el muelle, el abuelo Eusebio la esperaba con una sonrisa. «Ya sabes leer lo que los textos no dicen», dijo.',
+  'Ponchi se acomodó junto a la hamaca. La crónica estaba lista: la escribió alguien que aprendió a leer entre líneas.',
 ];
 
 export function Ending() {
   const [i, setI] = useState(0);
-  useEffect(() => {
-    speech.say(ENDING[i], 'Ponchi', true);
-  }, [i]);
   return (
     <div className="fixed inset-0 overflow-hidden" style={{ background: '#1b1b3a' }}>
       <RiverArt className="absolute inset-0 h-full w-full" dusk />

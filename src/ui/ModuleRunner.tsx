@@ -30,9 +30,9 @@ import type { ActProps, Mode } from './activities/common';
 type Status = 'idle' | 'wrong' | 'ok' | 'revealed' | 'recorded';
 
 const MODE_LABEL: Record<Mode, string> = {
-  diagnostic: 'Diagnóstico · sin pistas ni correcciones',
-  learn: 'Práctica guiada · con pistas',
-  eval: 'Evaluación final · textos nuevos',
+  diagnostic: 'Calentamiento · sin pistas',
+  learn: 'Práctica · con pistas',
+  eval: 'Prueba final · sin pistas',
 };
 
 function renderActivity(act: ActivityDef, p: Omit<ActProps<never>, 'act'>) {
@@ -80,22 +80,21 @@ function ActivityShell({
   const weak = useMemo(() => mode === 'learn' && weakSkills().includes(act.skill), [mode, act.skill]);
   const hints = useMemo(() => (mode !== 'learn' ? [] : [...(weak ? [SKILL_TIPS[act.skill]] : []), ...act.hints]), [mode, weak, act]);
 
-  const say = (text: string) => {
+  /** La voz solo suena cuando la persona lo pide (botón «Escuchar»). */
+  const listen = () => {
+    const body = 'text' in act && act.text ? ` ${act.text}` : '';
+    const text = `${act.instruction}${body}`;
     speech.say(text, 'Ponchi', true);
     setTalking(true);
     if (talkTimer.current) window.clearTimeout(talkTimer.current);
-    talkTimer.current = window.setTimeout(() => setTalking(false), Math.min(7000, text.length * 60 + 800));
+    talkTimer.current = window.setTimeout(() => setTalking(false), Math.min(20000, text.length * 65 + 800));
   };
 
   useEffect(() => {
-    if (act.kind !== 'concept') {
-      const intro = act.speak ?? `${act.title}. ${act.instruction}`;
-      say(intro);
-    } else say(`${act.title}. ${act.instruction}`);
     return () => {
       if (talkTimer.current) window.clearTimeout(talkTimer.current);
+      speech.cancel();
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [act.id]);
 
   useEffect(() => {
@@ -110,9 +109,7 @@ function ActivityShell({
     if (mode === 'diagnostic') {
       recordAttempt(act, mode, station, ok);
       setStatus('recorded');
-      const m = pick('recorded');
-      setMsg(m);
-      say(m);
+      setMsg(pick('recorded'));
       audio.sfx('click');
       return;
     }
@@ -120,25 +117,20 @@ function ActivityShell({
       recordAttempt(act, mode, station, ok);
       if (!ok) recordRevealed(act, mode, station);
       setStatus(ok ? 'ok' : 'revealed');
-      setMsg(ok ? pick('correct') : 'Esta vez no salió. Mira la explicación: sirve para tu informe.');
-      say(ok ? pick('correct') : 'Veamos la explicación de esta actividad.');
+      setMsg(ok ? pick('correct') : 'Respuesta registrada. Lee la explicación.');
       audio.sfx(ok ? 'ok' : 'bad');
       return;
     }
     recordAttempt(act, mode, station, ok);
     if (ok) {
       setStatus('ok');
-      const m = pick('correct');
-      setMsg(`${m} ${fb}`);
-      say(m);
+      setMsg(pick('correct'));
       audio.sfx('ok');
       if ((progressStore.get().activities[act.id]?.attempts ?? 0) <= 1) gameRef.current?.celebrate();
     } else {
       setStatus('wrong');
       setFails((f) => f + 1);
-      const m = pick('wrong');
-      setMsg(`${m} ${fb}`);
-      say(m);
+      setMsg(`${pick('wrong')} ${fb}`);
       audio.sfx('bad');
     }
   };
@@ -154,16 +146,13 @@ function ActivityShell({
     setHintLevel(hintLevel + 1);
     recordHint(act, mode, station);
     setMsg(h);
-    say(h);
     audio.sfx('page');
   };
 
   const reveal = () => {
     recordRevealed(act, mode, station);
     setStatus('revealed');
-    const m = pick('reveal');
-    setMsg(m);
-    say(m);
+    setMsg(pick('reveal'));
   };
 
   if (act.kind === 'concept') {
@@ -196,7 +185,7 @@ function ActivityShell({
 
       {weak && !locked && (
         <div className="chip w-fit" style={{ background: 'color-mix(in srgb, var(--gold) 55%, var(--paper))' }}>
-          Apoyo extra activado: el diagnóstico mostró que esta habilidad se puede reforzar
+          Apoyo extra activado
         </div>
       )}
 
@@ -205,12 +194,9 @@ function ActivityShell({
       <div className="flex flex-wrap items-center gap-2">
         <button
           className="btn"
-          onClick={() => {
-            const t = `${act.instruction}`;
-            say(t);
-          }}
+          onClick={listen}
         >
-          <Icon name="repeat" size={18} /> Repetir instrucción
+          <Icon name="sound" size={18} /> Escuchar
         </button>
         {mode === 'learn' && !locked && hints.length > 0 && (
           <button className={`btn btn-gold ${weak && fails > 0 && hintLevel === 0 ? 'pulse' : ''}`} onClick={useHint} disabled={hintLevel >= hints.length}>
@@ -265,23 +251,9 @@ export function ModuleRunner({ station, moduleId }: { station: number; moduleId:
   const [stage, setStage] = useState<'intro' | 'run' | 'summary'>(startIdx > 0 && startIdx < mod.activities.length ? 'run' : startIdx >= mod.activities.length ? 'summary' : 'intro');
   const st = STATIONS[station];
 
-  useEffect(() => {
-    if (stage === 'intro') {
-      const t = mod.mode === 'diagnostic'
-        ? 'Este diagnóstico es para saber cómo lees hoy. No te daré pistas ni te diré si acertaste; así podré ayudarte mejor después.'
-        : mod.mode === 'eval'
-          ? 'Es la evaluación final. Textos nuevos, una oportunidad por actividad y sin pistas. ¡Confío en ti!'
-          : `${mod.name}. ${mod.blurb}`;
-      speech.say(t, 'Ponchi', true);
-    }
-  }, [stage, mod]);
-
   const finish = () => {
     const ids = completeModule(moduleId);
-    const done = progressStore.get().completedStations.includes(station);
     gameRef.current?.celebrate();
-    if (done) speech.say(st.done, 'Ponchi', true);
-    else speech.say(`Módulo terminado: ${mod.name}.`, 'Ponchi', true);
     if (ids.length) {
       audio.sfx('badge');
       openOverlay({ type: 'badge', ids });
@@ -294,14 +266,14 @@ export function ModuleRunner({ station, moduleId }: { station: number; moduleId:
   return (
     <div className="panel scroll-y fade-in flex max-h-[calc(100dvh-9rem)] w-[min(980px,96vw)] flex-col" role="dialog" aria-modal="true" aria-label={mod.name}>
       <header className="sticky top-0 z-10 flex flex-wrap items-center gap-2 rounded-t-[16px] px-4 py-3" style={{ background: 'var(--teal)', color: '#fff' }}>
-        <div className="min-w-0 flex-1">
+        <div className="min-w-0 flex-1 basis-40">
           <div className="text-xs font-bold uppercase tracking-wider opacity-80">
-            Estación {station + 1} · {st.name}
+            Nivel {station + 1} · {st.name}
           </div>
-          <div className="truncate text-lg font-extrabold">{mod.name}</div>
+          <div className="text-lg font-extrabold leading-tight">{mod.name}</div>
         </div>
-        <span className="chip" style={{ background: 'rgba(255,255,255,.15)', color: '#fff', borderColor: 'rgba(255,255,255,.4)' }}>
-          {MODE_LABEL[mod.mode]}
+        <span className="chip order-last w-fit sm:order-none" style={{ background: 'rgba(255,255,255,.15)', color: '#fff', borderColor: 'rgba(255,255,255,.4)' }}>
+          {MODE_LABEL[act && stage === 'run' ? (act.mode ?? mod.mode) : mod.mode]}
         </span>
         <button className="iconbtn" onClick={() => closeOverlay()} aria-label="Salir del módulo (tu avance se guarda)" title="Salir (tu avance se guarda)">
           <Icon name="close" />
@@ -338,17 +310,17 @@ export function ModuleRunner({ station, moduleId }: { station: number; moduleId:
               <div className="card flex-1">
                 <p className="m-0 text-lg font-bold">{mod.name}</p>
                 <p className="m-0 mt-1">{mod.blurb}</p>
-                {mod.mode === 'diagnostic' && (
+                {(mod.mode === 'diagnostic' || mod.activities[0]?.mode === 'diagnostic') && (
                   <p className="m-0 mt-2 text-sm">
-                    <b>Importante:</b> aquí no hay pistas ni correcciones inmediatas. Tus primeras respuestas se registran para adaptar las pistas que recibirás después.
+                    Empiezas con un calentamiento sin pistas ni correcciones; sirve para darte más apoyo después donde lo necesites.
                   </p>
                 )}
                 {mod.mode === 'eval' && (
                   <p className="m-0 mt-2 text-sm">
-                    <b>Importante:</b> una oportunidad por actividad y sin pistas. Después verás la explicación de cada una.
+                    Una oportunidad por actividad y sin pistas. Después verás la explicación.
                   </p>
                 )}
-                <p className="m-0 mt-2 text-sm opacity-80">{mod.activities.length} actividades. Si sales, tu avance se guarda.</p>
+                <p className="m-0 mt-2 text-sm opacity-80">{mod.activities.filter((a) => a.kind !== 'concept').length + (mod.activities.some((a) => a.kind === 'concept') ? 1 : 0)} retos. Si sales, tu avance se guarda.</p>
               </div>
             </div>
             <div>
@@ -363,7 +335,7 @@ export function ModuleRunner({ station, moduleId }: { station: number; moduleId:
           <ActivityShell
             key={act.id}
             act={act}
-            mode={mod.mode}
+            mode={act.mode ?? mod.mode}
             station={station}
             isLast={idx === mod.activities.length - 1}
             onNext={() => {
@@ -388,19 +360,9 @@ function Summary({ mod, onFinish }: { mod: ModuleDef; onFinish: () => void }) {
   const revealed = recs.filter((x) => x.r?.revealed).length;
   const hints = recs.reduce((n, x) => n + (x.r?.hints ?? 0), 0);
 
-  useEffect(() => {
-    speech.say(
-      mod.mode === 'diagnostic'
-        ? 'Gracias. Ya sé desde dónde partes. Revisa tu punto de partida y sigamos aprendiendo.'
-        : 'Terminaste este módulo. Mira tu resumen y continúa.',
-      'Ponchi',
-      true,
-    );
-  }, [mod]);
-
   return (
     <div className="grid gap-4 fade-in">
-      <h2 className="m-0 text-2xl font-extrabold">{mod.mode === 'diagnostic' ? 'Tu punto de partida' : mod.mode === 'eval' ? 'Resultado de esta parte' : 'Resumen del módulo'}</h2>
+      <h2 className="m-0 text-2xl font-extrabold">{mod.mode === 'diagnostic' ? 'Tu punto de partida' : mod.mode === 'eval' ? 'Resultado de esta parte' : 'Resumen de la misión'}</h2>
 
       {mod.mode === 'diagnostic' ? (
         <>
@@ -447,7 +409,7 @@ function Summary({ mod, onFinish }: { mod: ModuleDef; onFinish: () => void }) {
       )}
       <div>
         <button className="btn btn-primary" onClick={onFinish}>
-          Terminar módulo
+          Terminar misión
         </button>
       </div>
     </div>

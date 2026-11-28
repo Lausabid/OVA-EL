@@ -1,8 +1,8 @@
-/* Service worker de "Sinú entre Líneas".
+/* Service worker de "Navegando entre Líneas".
  * Estrategia: NETWORK-FIRST para la navegación y para los demás recursos del mismo origen,
  * con respaldo en caché y página offline. Así nunca se muestra una versión antigua cuando hay red.
  * Al activarse, borra las cachés de versiones anteriores. */
-const VERSION = 'v1.0.0';
+const VERSION = 'v1.1.0';
 const CACHE = `sinu-entre-lineas-${VERSION}`;
 const PRECACHE = ['./', './index.html', './offline.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/icon.svg'];
 

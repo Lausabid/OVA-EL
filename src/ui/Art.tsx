@@ -27,8 +27,8 @@ export function PonchiAvatar({ talking = false, size = 72, style }: { talking?: 
 }
 
 export function RiverArt({ className = '', dusk = false }: { className?: string; dusk?: boolean }) {
-  const top = dusk ? '#3b4a9a' : '#4a90d9';
-  const bot = dusk ? '#ff8a4a' : '#cfe8ee';
+  const top = dusk ? '#3b4a9a' : '#2f9bf0';
+  const bot = dusk ? '#ff8a4a' : '#cdeefc';
   return (
     <svg className={className} viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <defs>
@@ -37,9 +37,9 @@ export function RiverArt({ className = '', dusk = false }: { className?: string;
           <stop offset="1" stopColor={bot} />
         </linearGradient>
         <linearGradient id="wat" x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0" stopColor="#8da266" />
-          <stop offset="0.35" stopColor="#2c7c70" />
-          <stop offset="1" stopColor="#1d5d58" />
+          <stop offset="0" stopColor="#74dcc4" />
+          <stop offset="0.35" stopColor="#1aa3b8" />
+          <stop offset="1" stopColor="#1587a0" />
         </linearGradient>
       </defs>
       <rect width="800" height="450" fill="url(#sky)" />
@@ -50,9 +50,9 @@ export function RiverArt({ className = '', dusk = false }: { className?: string;
         <ellipse cx="190" cy="80" rx="45" ry="14" />
         <ellipse cx="470" cy="60" rx="60" ry="13" />
       </g>
-      <path d="M0 250 Q120 205 250 240 T520 235 T800 225 L800 280 L0 280Z" fill="#3f7b3a" />
-      <path d="M0 270 Q160 235 330 262 T650 255 T800 262 L800 300 L0 300Z" fill="#2f6a35" />
-      <g fill="#2a5d2e">
+      <path d="M0 250 Q120 205 250 240 T520 235 T800 225 L800 280 L0 280Z" fill="#6cc04a" />
+      <path d="M0 270 Q160 235 330 262 T650 255 T800 262 L800 300 L0 300Z" fill="#58b048" />
+      <g fill="#3fa048">
         {[60, 140, 330, 560, 700].map((x, i) => (
           <g key={x} transform={`translate(${x} ${262 - (i % 2) * 6})`}>
             <rect x="-2" y="-46" width="4" height="46" fill="#7a6248" />

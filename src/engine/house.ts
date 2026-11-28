@@ -375,7 +375,7 @@ function furnish(i: number, ctx: Ctx, def: StationDef) {
       break;
     }
     case 4: {
-      // Radio Sinú: consola, micrófonos, parlantes, discos y letrero ON AIR
+      // Radio Río: consola, micrófonos, parlantes, discos y letrero ON AIR
       box(4.2, 0.9, 1.1, 0x3b3340, -3.2, 14.6, { collide: true });
       box(4.3, 0.07, 1.2, 0x8a64c8, -3.2, 14.6, { y: FY + 0.9 });
       box(2.0, 0.08, 0.7, 0x22222a, -3.4, 14.5, { y: FY + 0.97 });
@@ -601,7 +601,7 @@ export function buildStation(index: number, def: StationDef, place: Place): Stat
   // letrero
   const st = new THREE.Mesh(
     new THREE.PlaneGeometry(2.9, 0.9),
-    new THREE.MeshBasicMaterial({ map: signTexture(`ESTACIÓN ${index + 1}`, def.name, '#' + th.trim.toString(16).padStart(6, '0'), '#f6ecd2'), side: THREE.DoubleSide }),
+    new THREE.MeshBasicMaterial({ map: signTexture(`NIVEL ${index + 1}`, def.name, '#' + th.trim.toString(16).padStart(6, '0'), '#f6ecd2'), side: THREE.DoubleSide }),
   );
   mats.push(st.material as THREE.Material);
   st.position.set(0, DECK.y + 3.05, H.z0 - 1.1);
@@ -639,7 +639,8 @@ export function buildStation(index: number, def: StationDef, place: Place): Stat
     [3.8, 12.1],
   ];
   const spots: Spot[] = def.modules.map((m, k) => {
-    const [lx, lz] = spotPos[k];
+    // una sola misión por casa: va en el centro
+    const [lx, lz] = def.modules.length === 1 ? spotPos[1] : spotPos[k];
     const root = new THREE.Group();
     root.position.set(lx, DECK.y, lz);
     group.add(root);
@@ -771,7 +772,7 @@ export function buildStartDock(place: Place): StartDock {
   cyl(0.06, 0.06, 2.0, 0x3b2d20, -2.4, PIER.z1 - 11, { y: top });
   const sign = new THREE.Mesh(
     new THREE.PlaneGeometry(2.6, 0.82),
-    new THREE.MeshBasicMaterial({ map: signTexture('MUELLE', 'Bienvenidos al Sinú', '#2c7a7b', '#f6ecd2'), side: THREE.DoubleSide }),
+    new THREE.MeshBasicMaterial({ map: signTexture('MUELLE', 'Bienvenida, Lía', '#2c7a7b', '#f6ecd2'), side: THREE.DoubleSide }),
   );
   mats.push(sign.material as THREE.Material);
   sign.position.set(-2.4, top + 2.1, PIER.z1 - 11);

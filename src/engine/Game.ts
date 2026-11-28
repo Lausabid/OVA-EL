@@ -38,8 +38,8 @@ interface Interactable {
 }
 
 const MAX_SPEED = 13;
-const WALK = 3.1;
-const RUN = 5.2;
+const WALK = 4.6;
+const RUN = 9.2;
 
 export class Game {
   private renderer: THREE.WebGLRenderer;
@@ -524,7 +524,7 @@ export class Game {
             run: () => {
               this.motorOn = true;
               audio.sfx('engine');
-              this.say('Motor encendido. Avanza con W o la flecha arriba, gira con A y D, y frena con la barra espaciadora.', true);
+              this.say('Motor encendido. Avanza y sigue la ruta luminosa.', true);
             },
           };
         }
@@ -567,7 +567,6 @@ export class Game {
               this.tied = false;
               this.bState = 'free';
               audio.sfx('rope');
-              this.say('Listo, el barco está libre. Ahora súbete a bordo.', true);
               this.objTimer = 0;
             },
           },
@@ -864,7 +863,7 @@ export class Game {
         this.pz = r.z;
         this.py = damp(this.py, r.y, 14, dt);
       }
-      this.stepT += dt * (this.walkSpeed > 4 ? 3 : 2.2);
+      this.stepT += dt * (this.walkSpeed > 6.5 ? 4 : 2.8);
       if (this.stepT >= 1) {
         this.stepT = 0;
         audio.sfx('step');
@@ -994,7 +993,6 @@ export class Game {
         this.navSpeech = this.t;
         if (next < STATIONS.length) {
           toast(`Debes completar la Estación ${next + 1} antes de continuar`);
-          this.say(pick('barrier'));
         } else toast('Has llegado al final del río');
       }
     }
@@ -1010,7 +1008,6 @@ export class Game {
     const info = this.canDockInfo();
     if (info && info.dist < 40 && info.idx === next && !this.arrived.has(info.idx) && this.t - this.navSpeech > 14 && this.t - this.lastSpeechT > 6) {
       this.navSpeech = this.t;
-      this.say(pick('navNear'));
     }
     // piloto: atraque automático
     if (this.autopilot && info && info.dist < 4.5 && Math.abs(this.bSpeed) < 4) {
@@ -1024,7 +1021,6 @@ export class Game {
       audio.sfx('dock');
       if (this.t - this.navSpeech > 10) {
         this.navSpeech = this.t;
-        this.say(pick('bank'));
       }
     }
   }

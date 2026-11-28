@@ -42,10 +42,10 @@ export function RiverMap({ big = false }: { big?: boolean }) {
   }, [doneUpTo]);
 
   return (
-    <svg viewBox={geo.vb} className="h-full w-full" role="img" aria-label="Mapa del río Sinú con las seis estaciones">
-      <rect x="-5000" y="-5000" width="10000" height="10000" fill="#2f6a35" opacity="0.9" />
-      <path d={geo.d} stroke="#8da266" strokeWidth={sw + 8} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      <path d={geo.d} stroke="#2c8f86" strokeWidth={sw} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+    <svg viewBox={geo.vb} className="h-full w-full" role="img" aria-label="Mapa del río con las seis casas flotantes">
+      <rect x="-5000" y="-5000" width="10000" height="10000" fill="#6cc04a" opacity="1" />
+      <path d={geo.d} stroke="#f1deaa" strokeWidth={sw + 8} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <path d={geo.d} stroke="#27b5c4" strokeWidth={sw} fill="none" strokeLinecap="round" strokeLinejoin="round" />
       {next > 0 && <path d={progressPts} stroke="#7ff0ff" strokeWidth={sw * 0.35} fill="none" strokeLinecap="round" strokeDasharray="14 14" />}
       <g>
         <circle cx={river.start.ax} cy={river.start.az} r={r * 0.7} fill="#fff" stroke="#2b2118" strokeWidth="4" />
@@ -93,7 +93,7 @@ export function MapOverlay() {
       </div>
       <div className="grid content-start gap-2">
         <p className="m-0 text-sm opacity-80">
-          El río avanza de abajo hacia arriba. La flecha rosada eres tú. Las estaciones se desbloquean en orden.
+          El río avanza de abajo hacia arriba. La flecha rosada eres tú. Los niveles se desbloquean en orden.
         </p>
         {STATIONS.map((s, i) => (
           <div key={s.id} className="card flex items-center gap-2" style={{ borderColor: done.includes(i) ? 'var(--ok)' : i === next ? 'var(--gold)' : 'var(--line)', opacity: i > next ? 0.65 : 1 }}>
@@ -103,7 +103,7 @@ export function MapOverlay() {
         ))}
         {hud.distance !== null && next < STATIONS.length && hud.mode === 'boat' && (
           <div className="card text-sm">
-            Distancia por el río hasta la estación {next + 1}: <b>{hud.distance} m</b>
+            Distancia hasta el nivel {next + 1}: <b>{hud.distance} m</b>
           </div>
         )}
       </div>

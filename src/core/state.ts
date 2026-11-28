@@ -268,7 +268,7 @@ export function completeModule(moduleId: string): string[] {
     }
   };
   let diagnosticDone = p.diagnosticDone;
-  if (info.module.mode === 'diagnostic') {
+  if (info.module.mode === 'diagnostic' || info.module.activities.some((a) => a.mode === 'diagnostic')) {
     diagnosticDone = true;
     addBadge('diagnostico');
   }

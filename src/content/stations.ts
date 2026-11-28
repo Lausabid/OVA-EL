@@ -19,7 +19,7 @@ export function allActivities(): ActivityRef[] {
   const out: ActivityRef[] = [];
   for (const s of STATIONS) {
     for (const m of s.modules) {
-      for (const a of m.activities) out.push({ act: a, mode: m.mode, station: s.id, moduleId: m.id });
+      for (const a of m.activities) out.push({ act: a, mode: a.mode ?? m.mode, station: s.id, moduleId: m.id });
     }
   }
   return out;
