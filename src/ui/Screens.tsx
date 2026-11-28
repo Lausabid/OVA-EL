@@ -12,11 +12,11 @@ import {
   progressStore,
   resetProgress,
   savePatch,
-  settingsStore,
   uiStore,
   weakSkills,
 } from '../core/state';
 import { useStore } from '../core/store';
+import { ConnectionBadge, QualityPicker } from './Widgets';
 import { Medal, PonchiAvatar, RiverArt } from './Art';
 import { badgeInfo } from './Panels';
 
@@ -25,7 +25,6 @@ export const startInfo = { resume: -1 };
 /* -------------------------------- Menú -------------------------------- */
 
 export function Menu() {
-  const quality = useStore(settingsStore, (s) => s.quality);
   const [saved] = useState(hasSavedProgress());
   const [confirm, setConfirm] = useState(false);
   const p = useStore(progressStore, (s) => s);
@@ -46,72 +45,75 @@ export function Menu() {
   return (
     <div className="fixed inset-0 overflow-hidden" style={{ background: '#0b2a2b' }}>
       <RiverArt className="absolute inset-0 h-full w-full" />
-      <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(5,30,32,.2), rgba(5,30,32,.82))' }} />
-      <main className="scroll-y relative mx-auto flex h-full max-w-[980px] flex-col items-center justify-center gap-5 px-4 py-6 text-center text-white">
-        <div className="bob">
-          <PonchiAvatar size={92} />
-        </div>
-        <div>
-          <p className="m-0 text-sm font-extrabold uppercase tracking-[0.3em]" style={{ color: 'var(--gold)' }}>
-            Comprensión inferencial · Grado 7.º
-          </p>
-          <h1 className="serif m-0 mt-1 text-5xl font-black leading-tight md:text-6xl" style={{ textShadow: '0 4px 20px rgba(0,0,0,.6)' }}>
-            Navegando entre Líneas
-          </h1>
-          <p className="m-0 mt-1 text-xl font-semibold md:text-2xl" style={{ textShadow: '0 2px 10px rgba(0,0,0,.6)' }}>
-            lee, deduce e infiere
-          </p>
-        </div>
-        <p className="m-0 max-w-[620px] text-base opacity-95">
-          Navega en barco, visita seis casas flotantes y descubre lo que los textos dicen entre líneas.
-        </p>
-        <div className="grid w-[min(380px,92vw)] gap-3">
-          {saved && (
-            <button className="btn btn-gold !min-h-[54px] text-lg" onClick={() => begin(false)}>
-              Continuar aventura{p.completedStations.length ? ` (${p.completedStations.length}/6 casas)` : ''}
-            </button>
-          )}
-          {!confirm || !saved ? (
-            <button className={`btn !min-h-[54px] text-lg ${saved ? 'btn-ghost' : 'btn-gold'}`} onClick={() => (saved ? setConfirm(true) : begin(true))}>
-              Nueva aventura
-            </button>
-          ) : (
-            <button className="btn btn-gold !min-h-[54px]" onClick={() => begin(true)}>
-              Confirmar: empezar de nuevo y borrar avance
-            </button>
-          )}
-          <div className="grid grid-cols-2 gap-3">
-            <button className="btn btn-ghost" onClick={() => openOverlay({ type: 'settings' })}>
-              Ajustes
-            </button>
-            <button className="btn btn-ghost" onClick={() => openOverlay({ type: 'help' })}>
-              Ayuda
-            </button>
-            <button className="btn btn-ghost" onClick={() => uiStore.set({ screen: 'report' })}>
-              Informe
-            </button>
-            <button className="btn btn-ghost" onClick={() => openOverlay({ type: 'credits' })}>
-              Créditos y REDA
-            </button>
-          </div>
-          <div role="radiogroup" aria-label="Gráficos" className="grid grid-cols-2 gap-2">
-            {(['alto', 'lite'] as const).map((q) => (
-              <button
-                key={q}
-                role="radio"
-                aria-checked={quality === q}
-                className="btn"
-                style={quality === q ? { background: 'var(--gold)', color: '#2b2118', borderColor: '#b88410' } : { background: 'rgba(255,255,255,.1)', color: '#fff', borderColor: 'rgba(255,255,255,.4)' }}
-                onClick={() => settingsStore.set({ quality: q })}
-              >
-                Gráficos {q === 'alto' ? 'Alto' : 'Lite'}
+      <div className="menu-shade absolute inset-0" />
+      <main className="scroll-y relative flex h-full flex-col text-white">
+        <div className="menu-grid m-auto w-full max-w-[1180px] px-4 py-5 sm:px-8">
+          {/* Información: columna izquierda */}
+          <section className="menu-brand">
+            <div className="flex items-center gap-3">
+              <div className="bob shrink-0">
+                <PonchiAvatar size={58} />
+              </div>
+              <p className="m-0 text-xs font-extrabold uppercase tracking-[0.22em] sm:text-sm" style={{ color: 'var(--gold)' }}>
+                Comprensión inferencial · Grado 7.º
+              </p>
+            </div>
+            <h1 className="menu-title serif m-0 font-black leading-[1.05]" style={{ textShadow: '0 4px 20px rgba(0,0,0,.55)' }}>
+              Navegando entre Líneas
+            </h1>
+            <p className="m-0 text-lg font-semibold sm:text-2xl" style={{ textShadow: '0 2px 10px rgba(0,0,0,.6)' }}>
+              lee, deduce e infiere
+            </p>
+            <p className="menu-desc m-0 max-w-[540px] text-base leading-relaxed opacity-95">
+              Navega en barco, visita seis casas flotantes y descubre lo que los textos dicen entre líneas. Cada casa sube un poco la dificultad: de lo concreto a las ideas abstractas.
+            </p>
+            <ul className="menu-chips m-0 flex list-none flex-wrap gap-2 p-0">
+              {['6 casas · 6 niveles', 'Funciona sin internet', 'Voz y subtítulos', 'Accesible'].map((t) => (
+                <li key={t} className="menu-chip">
+                  {t}
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          {/* Acciones: columna derecha */}
+          <aside className="menu-card" aria-label="Menú principal">
+            <ConnectionBadge />
+            {saved && (
+              <button className="btn btn-gold !min-h-[52px] text-lg" onClick={() => begin(false)}>
+                Continuar aventura{p.completedStations.length ? ` (${p.completedStations.length}/6)` : ''}
               </button>
-            ))}
-          </div>
+            )}
+            {!confirm || !saved ? (
+              <button className={`btn !min-h-[52px] text-lg ${saved ? 'btn-ghost' : 'btn-gold'}`} onClick={() => (saved ? setConfirm(true) : begin(true))}>
+                Nueva aventura
+              </button>
+            ) : (
+              <button className="btn btn-gold !min-h-[52px]" onClick={() => begin(true)}>
+                Confirmar: empezar de nuevo y borrar avance
+              </button>
+            )}
+            <div className="grid grid-cols-2 gap-2">
+              <button className="btn btn-ghost" onClick={() => openOverlay({ type: 'settings' })}>
+                Ajustes
+              </button>
+              <button className="btn btn-ghost" onClick={() => openOverlay({ type: 'help' })}>
+                Ayuda
+              </button>
+              <button className="btn btn-ghost" onClick={() => uiStore.set({ screen: 'report' })}>
+                Informe
+              </button>
+              <button className="btn btn-ghost" onClick={() => openOverlay({ type: 'credits' })}>
+                Créditos
+              </button>
+            </div>
+            <QualityPicker />
+          </aside>
+
+          <footer className="menu-foot m-0 text-xs opacity-80">
+            Autor: Lausabid Polo Romero · Universidad de Córdoba · Curso: Inteligencia Artificial Aplicada a la Educación · Contenidos bajo CC BY-NC-SA 4.0
+          </footer>
         </div>
-        <p className="m-0 text-xs opacity-80">
-          Autor: Lausabid Polo Romero · Universidad de Córdoba · Curso: Inteligencia Artificial Aplicada a la Educación · Contenidos bajo CC BY-NC-SA 4.0
-        </p>
       </main>
     </div>
   );
@@ -135,15 +137,15 @@ export function Intro() {
     <div className="fixed inset-0 overflow-hidden" style={{ background: '#0b2a2b' }}>
       <RiverArt className="absolute inset-0 h-full w-full" />
       <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(5,30,32,.05), rgba(5,30,32,.8))' }} />
-      <div className="relative flex h-full flex-col justify-end p-4 pb-8">
-        <div className="panel fade-in mx-auto w-[min(860px,96vw)] p-5" key={i}>
-          <div className="flex items-start gap-4">
-            <div className="shrink-0">{panel.speaker === 'Ponchi' ? <PonchiAvatar size={84} talking /> : <LiaAvatar />}</div>
+      <div className="dialog-wrap relative flex h-full flex-col justify-end p-3 sm:p-6">
+        <div className="panel dialog-box fade-in scroll-y p-4 sm:p-5" key={i}>
+          <div className="flex items-start gap-3 sm:gap-4">
+            <div className="dialog-avatar shrink-0">{panel.speaker === 'Ponchi' ? <PonchiAvatar size={84} talking /> : <LiaAvatar />}</div>
             <div className="min-w-0 flex-1">
               <div className="text-xs font-extrabold uppercase tracking-wider opacity-70">
                 {panel.speaker} · {i + 1} de {INTRO_PANELS.length}
               </div>
-              <p className="serif m-0 mt-1 text-xl leading-relaxed">{panel.text}</p>
+              <p className="serif dialog-text m-0 mt-1 leading-relaxed">{panel.text}</p>
             </div>
           </div>
           <div className="mt-4 flex flex-wrap items-center gap-2">
@@ -355,10 +357,10 @@ export function Ending() {
     <div className="fixed inset-0 overflow-hidden" style={{ background: '#1b1b3a' }}>
       <RiverArt className="absolute inset-0 h-full w-full" dusk />
       <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(20,10,40,.1), rgba(20,10,40,.75))' }} />
-      <div className="relative flex h-full flex-col justify-end p-4 pb-8">
-        <div className="panel fade-in mx-auto w-[min(860px,96vw)] p-5" key={i}>
+      <div className="dialog-wrap relative flex h-full flex-col justify-end p-3 sm:p-6">
+        <div className="panel dialog-box fade-in scroll-y p-4 sm:p-5" key={i}>
           <div className="text-xs font-extrabold uppercase tracking-wider opacity-70">Cierre · {i + 1} de {ENDING.length}</div>
-          <p className="serif m-0 mt-1 text-xl leading-relaxed">{ENDING[i]}</p>
+          <p className="serif dialog-text m-0 mt-1 leading-relaxed">{ENDING[i]}</p>
           <div className="mt-4 flex flex-wrap gap-2">
             {i < ENDING.length - 1 ? (
               <button className="btn btn-primary" onClick={() => setI(i + 1)}>

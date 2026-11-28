@@ -2,14 +2,14 @@ import { createStore } from './store';
 import type { ActivityDef, ActivityRecord, ModuleDef, Progress, Settings, SkillId } from './types';
 import { STATIONS, allActivities } from '../content/stations';
 import { SKILLS } from './skills';
+import { detectQuality } from '../engine/quality';
 
 const PROGRESS_KEY = 'sinu-entre-lineas:progress:v1';
 const SETTINGS_KEY = 'sinu-entre-lineas:settings:v1';
 
-const isTouch = typeof window !== 'undefined' && ('ontouchstart' in window || navigator.maxTouchPoints > 0);
 
 export const defaultSettings: Settings = {
-  quality: isTouch ? 'lite' : 'alto',
+  quality: detectQuality(),
   master: 0.8,
   voiceVol: 1,
   sfxVol: 0.8,

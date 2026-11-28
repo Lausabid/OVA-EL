@@ -330,3 +330,265 @@ input[type="range"] {
 .btn-ghost {
   background-color: rgba(9, 38, 40, 0.38);
 }
+
+/* ======================= Menú principal: dos columnas equilibradas ======================= */
+.menu-shade {
+  background: linear-gradient(180deg, rgba(5, 30, 32, 0.4) 0%, rgba(5, 30, 32, 0.9) 100%);
+}
+.menu-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  text-align: left;
+}
+.menu-brand {
+  display: grid;
+  gap: 0.7rem;
+  align-content: center;
+}
+.menu-title {
+  font-size: clamp(2.1rem, 7.5vw, 4.1rem);
+}
+.menu-card {
+  display: grid;
+  gap: 0.6rem;
+  align-content: start;
+  padding: 1rem;
+  border-radius: 20px;
+  background: rgba(9, 38, 40, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+}
+html.hc .menu-card {
+  background: #000;
+  border-color: #fff;
+}
+.menu-foot {
+  grid-column: 1 / -1;
+}
+.menu-chip {
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+.conn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.4rem 0.7rem;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.25;
+  background: color-mix(in srgb, var(--ink) 9%, transparent);
+}
+.menu-card .conn {
+  background: rgba(255, 255, 255, 0.1);
+}
+.conn-dot {
+  flex: none;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 999px;
+}
+.seg3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.4rem;
+}
+.seg3-btn {
+  min-height: 44px;
+  border-radius: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  color: var(--ink);
+  background: var(--paper);
+  border: 2px solid var(--line);
+}
+.menu-card .seg3-btn {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+.seg3-btn[data-on="true"],
+.menu-card .seg3-btn[data-on="true"] {
+  background: var(--gold);
+  color: #2b2118;
+  border-color: #b88410;
+}
+html.hc .seg3-btn[data-on="true"] {
+  background: #ffe600;
+  color: #000;
+  border-color: #ffe600;
+}
+
+/* Pantallas anchas o en horizontal: texto a la izquierda, acciones a la derecha y el río visible al centro */
+@media (min-width: 760px), (orientation: landscape) and (min-width: 560px) {
+  .menu-shade {
+    background: linear-gradient(90deg, rgba(5, 30, 32, 0.9) 0%, rgba(5, 30, 32, 0.6) 40%, rgba(5, 30, 32, 0.08) 72%, rgba(5, 30, 32, 0.25) 100%);
+  }
+  .menu-grid {
+    grid-template-columns: minmax(0, 1.2fr) minmax(290px, 380px);
+    column-gap: 2.5rem;
+    align-items: center;
+  }
+  .menu-title {
+    font-size: clamp(2.2rem, 5vw, 4.1rem);
+  }
+}
+/* Celulares en horizontal (poca altura): todo más compacto y sin recortes */
+@media (max-height: 520px) {
+  .menu-grid {
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+    gap: 0.6rem;
+  }
+  .menu-brand {
+    gap: 0.4rem;
+  }
+  .menu-title {
+    font-size: clamp(1.7rem, 5.2vw, 2.6rem);
+  }
+  .menu-desc {
+    font-size: 0.85rem;
+    line-height: 1.4;
+  }
+  .menu-chips {
+    display: none !important;
+  }
+  .menu-card {
+    padding: 0.7rem;
+    gap: 0.4rem;
+  }
+  .menu-card .btn {
+    min-height: 44px !important;
+    font-size: 1rem;
+  }
+}
+
+/* Diálogos de la introducción y del cierre: abajo a la izquierda en pantallas grandes */
+.dialog-box {
+  width: min(780px, 100%);
+  max-height: 100%;
+}
+@media (min-width: 1024px) {
+  .dialog-wrap {
+    padding-left: 2.5rem;
+  }
+}
+@media (max-width: 1023px) {
+  .dialog-box {
+    margin-inline: auto;
+  }
+}
+.dialog-text {
+  font-size: clamp(1.02rem, 2.4vw, 1.3rem);
+}
+@media (max-width: 640px), (max-height: 520px) {
+  .dialog-avatar svg {
+    width: 56px;
+    height: 56px;
+  }
+  .dialog-text {
+    font-size: 1rem;
+  }
+}
+
+/* ======================= Paneles modales (módulos, bitácora, ajustes…) ======================= */
+.modal-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: rgba(4, 22, 24, 0.66);
+  padding: max(0.5rem, env(safe-area-inset-top)) max(0.5rem, env(safe-area-inset-right)) max(0.5rem, env(safe-area-inset-bottom)) max(0.5rem, env(safe-area-inset-left));
+}
+.modal-panel {
+  display: flex;
+  flex-direction: column;
+  width: min(980px, 100%);
+  max-height: 100%;
+  overflow: hidden;
+}
+.modal-head {
+  flex: none;
+  background: var(--teal);
+  color: #fff;
+}
+.modal-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+/* Celular en horizontal: el panel ocupa toda la altura útil para leer cómodo */
+@media (max-height: 520px) {
+  .modal-wrap {
+    padding: max(0.25rem, env(safe-area-inset-top)) max(0.25rem, env(safe-area-inset-right)) max(0.25rem, env(safe-area-inset-bottom)) max(0.25rem, env(safe-area-inset-left));
+  }
+  .modal-panel {
+    height: 100%;
+    width: min(1100px, 100%);
+    border-radius: 12px;
+  }
+  .modal-head {
+    padding-top: 0.35rem !important;
+    padding-bottom: 0.35rem !important;
+  }
+  .modal-body {
+    padding: 0.7rem !important;
+  }
+  .iconbtn {
+    width: 42px;
+    height: 42px;
+  }
+}
+/* Lectura cómoda de textos largos */
+.read-p {
+  margin: 0;
+}
+.read-p + .read-p {
+  margin-top: 0.85rem;
+}
+@media (max-width: 640px) {
+  .reading {
+    padding: 0.75rem 0.85rem;
+    line-height: 1.6;
+  }
+}
+
+/* ======================= Modo ligero: dispositivos sencillos y zonas rurales ======================= */
+@media (pointer: coarse) {
+  .glass {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(9, 38, 40, 0.88);
+  }
+  .iconbtn {
+    background: rgba(9, 38, 40, 0.88);
+  }
+}
+html.lite .glass {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: rgba(9, 38, 40, 0.88);
+}
+html.lite .wave,
+html.lite .pulse,
+html.lite .bob {
+  animation: none;
+}
+html.lite .panel {
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+}
+html.lite .menu-card {
+  box-shadow: none;
+}

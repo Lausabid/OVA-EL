@@ -15,7 +15,9 @@ export function Subtitles() {
   const sub = useStore(uiStore, (s) => s.subtitle);
   const enabled = useStore(settingsStore, (s) => s.subtitles);
   const screen = useStore(uiStore, (s) => s.screen);
-  if (!sub || !enabled || screen === 'intro' || screen === 'ending') return null;
+  const overlay = useStore(uiStore, (s) => s.overlay);
+  // Con un módulo abierto el texto ya está en pantalla: los subtítulos taparían el contenido
+  if (!sub || !enabled || screen === 'intro' || screen === 'ending' || overlay?.type === 'module') return null;
   return (
     <div className="pointer-events-none fixed inset-x-0 bottom-3 z-[80] flex justify-center px-3" aria-live="polite">
       <div className="glass fade-in flex max-w-[860px] items-start gap-3 px-4 py-3" key={sub.id}>

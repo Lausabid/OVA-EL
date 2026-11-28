@@ -2,7 +2,7 @@ import type { StationDef } from '../core/types';
 
 // NIVEL 6 · Evaluación final. Un texto nuevo (cuento) y retos que integran todo lo aprendido. Sin pistas, una oportunidad por actividad.
 const FARO =
-  'El faro de la isla llevaba años apagado. Aquella noche, Mateo vio una luz débil en la torre y, en lugar de avisar a los adultos, tomó la linterna de su abuelo y remó hasta allá. En la cena no dijo nada. Al amanecer regresó empapado, con una cuerda enredada en el brazo. Su hermana Inés, que fingía dormir, lo oyó susurrar: «Por suerte llegamos a tiempo». Esa mañana, en el puerto, un pescador contó que su bote había encallado en las rocas, pero que alguien encendió el faro y pudo salvarse.';
+  'El faro de la isla llevaba años apagado. Desde que se fueron los últimos fareros, la torre se había llenado de gaviotas y de silencio, y la gente del puerto la miraba como se mira un recuerdo: con cariño, pero sin esperar nada de ella. El abuelo de Mateo, que había sido pescador toda su vida, repetía que un faro apagado era como un amigo que ya no contesta.\n\nEsa noche, durante la cena, Mateo no dijo nada: apenas probó la sopa y miró varias veces por la ventana, como quien espera una noticia. Más tarde, cuando la casa quedó en silencio, vio una luz débil en la torre y, en lugar de avisar a los adultos, tomó la linterna de su abuelo y remó hasta allá. El mar estaba picado y el viento le arrancaba el aliento.\n\nAl amanecer regresó empapado, con una cuerda enredada en el brazo. Su hermana Inés, que fingía dormir, lo oyó susurrar: «Por suerte llegamos a tiempo». Esa mañana, en el puerto, un pescador contó que su bote había encallado en las rocas, pero que alguien encendió el faro y pudo salvarse. «No sé quién fue, pero le debo la vida», dijo. Mateo, que escuchaba al fondo con la gorra entre las manos, bajó la mirada y no dijo una palabra. Su abuelo, a su lado, sonrió sin mirarlo.';
 
 export const ST6: StationDef = {
   id: 5,
@@ -18,7 +18,7 @@ export const ST6: StationDef = {
     {
       id: 's6-mision',
       name: 'Misión final · El horizonte',
-      blurb: 'Seis retos con un cuento nuevo. Una oportunidad por actividad; al final verás la explicación.',
+      blurb: 'Siete retos con un cuento nuevo. Una oportunidad por actividad; al final verás la explicación.',
       mode: 'eval',
       icon: 'scroll',
       activities: [
@@ -48,18 +48,20 @@ export const ST6: StationDef = {
           instruction: 'Toca las frases que sostienen la inferencia. Elige solo las necesarias.',
           segments: [
             'El faro de la isla llevaba años apagado.',
-            'Aquella noche, Mateo vio una luz débil en la torre y tomó la linterna de su abuelo para remar hasta allá.',
-            'En la cena no dijo nada.',
+            'El abuelo de Mateo decía que un faro apagado era como un amigo que ya no contesta.',
+            'Esa noche, durante la cena, Mateo no dijo nada.',
+            'Más tarde vio una luz débil en la torre y tomó la linterna de su abuelo para remar hasta allá.',
             'Al amanecer regresó empapado, con una cuerda enredada en el brazo.',
             'Su hermana Inés fingía dormir.',
             'En el puerto, un pescador contó que su bote había encallado, pero que alguien encendió el faro y pudo salvarse.',
           ],
           question: 'Inferencia: «Mateo ayudó a salvar al pescador».',
-          correct: [1, 3, 5],
+          correct: [3, 4, 6],
           notes: {
             0: 'Que el faro llevara años apagado no muestra que Mateo ayudara.',
+            1: 'La frase del abuelo describe un sentimiento, no lo que hizo Mateo.',
             2: 'Callar en la cena no prueba que ayudara a alguien.',
-            4: 'Lo que hace Inés no muestra lo que hizo Mateo.',
+            5: 'Lo que hace Inés no muestra lo que hizo Mateo.',
           },
           hints: [],
           explanation: 'Mateo va hacia la luz, vuelve mojado y con una cuerda, y un pescador cuenta que alguien encendió el faro. Esas tres pistas se conectan.',
@@ -135,6 +137,24 @@ export const ST6: StationDef = {
           model: 'Creo que Mateo no avisó porque no había tiempo: un pescador estaba en peligro. Lo muestra que vio una luz en el faro apagado y salió enseguida con la linterna de su abuelo.',
           hints: [],
           explanation: 'Una inferencia justificada incluye lo que piensas (una razón posible) y la evidencia del texto que la apoya.',
+        },
+        {
+          id: 's6-f7',
+          kind: 'choice',
+          skill: 'integracion',
+          title: 'La idea que queda entre líneas',
+          instruction: 'Piensa en todo el cuento, no solo en una frase. Elige la idea central y el detalle que mejor la sostiene.',
+          text: FARO,
+          question: '¿Cuál es la idea central que el cuento transmite sin decirla directamente?',
+          options: ['Los niños nunca deben salir de noche', 'Hay actos valientes y generosos que no buscan reconocimiento', 'Los faros solo sirven cuando hay muchos pescadores', 'Los abuelos siempre saben qué hacen sus nietos'],
+          answer: 1,
+          justify: {
+            question: '¿Qué detalle apoya mejor tu respuesta?',
+            options: ['El mar estaba picado y había viento', 'El abuelo había sido pescador', 'Mateo bajó la mirada y guardó silencio cuando el pescador agradeció', 'La torre estaba llena de gaviotas'],
+            answer: 2,
+          },
+          hints: [],
+          explanation: 'Mateo ayuda, pero calla incluso cuando lo agradecen; el abuelo sonríe porque lo comprende. Esa actitud permite deducir una idea abstracta: la generosidad verdadera no necesita aplausos. El cuento nunca lo afirma; se descubre uniendo las pistas.',
         },
       ],
     },

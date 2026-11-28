@@ -20,7 +20,9 @@ export function Reading({ title, text }: { title?: string; text: string }) {
   return (
     <div className="reading text-[1.02rem]">
       {title && <div className="mb-1 text-xs font-bold uppercase tracking-wider opacity-70">{title}</div>}
-      <p className="m-0">{text}</p>
+      {text.split(/\n\s*\n/).map((para, i) => (
+        <p key={i} className="read-p">{para}</p>
+      ))}
     </div>
   );
 }

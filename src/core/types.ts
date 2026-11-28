@@ -249,7 +249,7 @@ export interface Progress {
 }
 
 export interface Settings {
-  quality: 'alto' | 'lite';
+  quality: 'alto' | 'lite' | 'basico';
   master: number;
   voiceVol: number;
   sfxVol: number;

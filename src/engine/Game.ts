@@ -25,7 +25,7 @@ import { createPonchi, type Ponchi } from './companion';
 import { Environment, Sky, Water } from './environment';
 import { Barrier, Beam, Fauna, Guide, Wake } from './fx';
 import { buildStartDock, buildStation, type StartDock, type StationScene } from './house';
-import { QUALITY, type QualityCfg } from './quality';
+import { QUALITY, QUALITY_ORDER, type QualityCfg, type QualityName } from './quality';
 import { DECK, PIER, SLOT, river } from './river';
 import { buildTile, TILE, type Circle, type Exclusion, type Tile } from './terrain';
 
@@ -70,6 +70,9 @@ export class Game {
   private t = 0;
   private running = false;
   private paused = false;
+  private overlayOpen = false;
+  private lowFpsSeconds = 0;
+  private downgraded = false;
   private disposed = false;
   private ro: ResizeObserver;
   private pixelRatio = 1;
@@ -150,7 +153,7 @@ export class Game {
     this.camera = new THREE.PerspectiveCamera(58, 1, 0.3, 1600);
 
     this.water = new Water(this.q.waterAcross);
-    this.sky = new Sky(s.reducedMotion ? 0 : this.q.name === 'alto' ? 14 : 6);
+    this.sky = new Sky(s.reducedMotion ? 0 : this.q.clouds);
     this.scene.add(this.water.mesh, this.sky.mesh, this.sky.clouds);
     this.env = new Environment(this.scene, this.sky, this.water, this.q);
 
@@ -178,6 +181,7 @@ export class Game {
       uiStore.subscribe(() => {
         const u = uiStore.get();
         this.paused = u.overlay !== null || u.screen !== 'game';
+        this.overlayOpen = u.overlay !== null;
         input.enabled = !this.paused;
         if (this.paused) input.clear();
       }),
@@ -280,7 +284,7 @@ export class Game {
     if (name !== this.q.name) this.applyQuality(name);
   }
 
-  private applyQuality(name: 'alto' | 'lite') {
+  private applyQuality(name: QualityName) {
     this.q = QUALITY[name];
     this.renderer.shadowMap.enabled = this.q.shadows;
     this.pixelRatio = Math.min(window.devicePixelRatio || 1, this.q.maxPixelRatio);
@@ -631,6 +635,10 @@ export class Game {
   private frame = (now: number) => {
     if (this.disposed) return;
     this.raf = requestAnimationFrame(this.frame);
+    // Tope de fotogramas: en equipos sencillos 30 estables rinden mejor que 60 entrecortados.
+    // Con un panel abierto (la escena queda tapada) se dibuja muy poco para ahorrar batería.
+    const cap = this.overlayOpen ? 12 : this.q.maxFps;
+    if (cap < 60 && now - this.last < 1000 / cap - 2) return;
     const dt = Math.min(0.05, Math.max(0.0001, (now - this.last) / 1000));
     this.last = now;
     this.t += dt;
@@ -648,20 +656,29 @@ export class Game {
       this.fpsAcc = 0;
       this.fpsN = 0;
       this.fpsTimer = 0;
+      // El tiempo con un panel abierto (render reducido a propósito) no cuenta para medir la fluidez
+      if (this.overlayOpen) {
+        this.slowTime = 0;
+        this.fastTime = 0;
+        this.lowFpsSeconds = 0;
+        return;
+      }
       // resolución adaptable
       const max = Math.min(window.devicePixelRatio || 1, this.q.maxPixelRatio);
-      if (this.fps < 38) {
+      const target = this.q.maxFps >= 60 ? 56 : this.q.maxFps - 4;
+      const slow = this.fps < Math.min(38, this.q.maxFps - 6);
+      if (slow) {
         this.slowTime++;
         this.fastTime = 0;
-      } else if (this.fps > 56) {
+      } else if (this.fps > target) {
         this.fastTime++;
         this.slowTime = 0;
       } else {
         this.slowTime = 0;
         this.fastTime = 0;
       }
-      if (this.slowTime >= 2 && this.pixelRatio > 0.6) {
-        this.pixelRatio = Math.max(0.6, this.pixelRatio - 0.15);
+      if (this.slowTime >= 2 && this.pixelRatio > this.q.minPixelRatio) {
+        this.pixelRatio = Math.max(this.q.minPixelRatio, this.pixelRatio - 0.15);
         this.renderer.setPixelRatio(this.pixelRatio);
         this.resize();
         this.slowTime = 0;
@@ -670,6 +687,18 @@ export class Game {
         this.renderer.setPixelRatio(this.pixelRatio);
         this.resize();
         this.fastTime = 0;
+      }
+      // Si ya está en la resolución mínima y aún así no fluye, baja un nivel gráfico (una sola vez por sesión)
+      if (slow && this.pixelRatio <= this.q.minPixelRatio + 0.01) this.lowFpsSeconds++;
+      else this.lowFpsSeconds = 0;
+      if (this.lowFpsSeconds >= 6 && !this.downgraded && this.loadedInitial) {
+        const i = QUALITY_ORDER.indexOf(this.q.name);
+        if (i >= 0 && i < QUALITY_ORDER.length - 1) {
+          this.downgraded = true;
+          settingsStore.set({ quality: QUALITY_ORDER[i + 1] });
+          toast('Ajusté los gráficos para que el juego fluya mejor en este dispositivo.');
+        }
+        this.lowFpsSeconds = 0;
       }
     }
   }
@@ -753,7 +782,7 @@ export class Game {
     }
     this.hudTimer -= dt;
     if (this.hudTimer <= 0) {
-      this.hudTimer = 0.1;
+      this.hudTimer = this.q.maxFps < 60 ? 0.2 : 0.1;
       this.updateHud();
     }
     if (this.loadedInitial && !uiStore.get().ready) uiStore.set({ ready: true, loading: 1 });

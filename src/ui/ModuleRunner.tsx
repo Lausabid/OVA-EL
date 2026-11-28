@@ -264,8 +264,8 @@ export function ModuleRunner({ station, moduleId }: { station: number; moduleId:
   const skill = act ? skillById(act.skill) : null;
 
   return (
-    <div className="panel scroll-y fade-in flex max-h-[calc(100dvh-9rem)] w-[min(980px,96vw)] flex-col" role="dialog" aria-modal="true" aria-label={mod.name}>
-      <header className="sticky top-0 z-10 flex flex-wrap items-center gap-2 rounded-t-[16px] px-4 py-3" style={{ background: 'var(--teal)', color: '#fff' }}>
+    <div className="panel modal-panel fade-in" role="dialog" aria-modal="true" aria-label={mod.name}>
+      <header className="modal-head flex flex-wrap items-center gap-2 px-4 py-3">
         <div className="min-w-0 flex-1 basis-40">
           <div className="text-xs font-bold uppercase tracking-wider opacity-80">
             Nivel {station + 1} · {st.name}
@@ -280,7 +280,7 @@ export function ModuleRunner({ station, moduleId }: { station: number; moduleId:
         </button>
       </header>
 
-      <div className="grid gap-4 p-4 md:p-6">
+      <div className="modal-body grid content-start gap-4 p-4 md:p-6">
         {stage !== 'intro' && stage !== 'summary' && act && (
           <div className="flex flex-wrap items-center gap-3" aria-label={`Actividad ${idx + 1} de ${mod.activities.length}`}>
             <div className="flex gap-1.5">

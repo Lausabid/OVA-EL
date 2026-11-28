@@ -1,5 +1,8 @@
 import type { StationDef } from '../core/types';
 
+const PUERTO =
+  'Esta semana, la comunidad de la ribera votó sobre la construcción de un puerto comercial en la desembocadura del río. Según la empresa constructora, el proyecto generaría 120 empleos y ampliaría el comercio de la región. La obra ocuparía tres hectáreas de la orilla y empezaría el próximo año.\n\nDoña Rosa, pescadora desde hace treinta años, no está de acuerdo: «El río es nuestro sustento. Si llegan los barcos grandes, los peces se van y nosotros nos quedamos sin nada». Para Camilo, un joven que terminó el bachillerato este año, el puerto es una oportunidad: «Aquí no hay trabajo para quienes queremos quedarnos en el pueblo».\n\nLa asamblea terminó sin acuerdo. Un biólogo invitado explicó que, antes de decidir, hace falta un estudio que mida el efecto de la obra sobre la vida del río. La comunidad volverá a reunirse dentro de un mes.';
+
 // NIVEL 5 · Hechos, opiniones, intención comunicativa y perspectivas. Textos informativos, publicitarios y argumentativos.
 export const ST5: StationDef = {
   id: 4,
@@ -15,7 +18,7 @@ export const ST5: StationDef = {
     {
       id: 's5-mision',
       name: 'Misión 5 · Voces y perspectivas',
-      blurb: 'Cinco retos: hechos y opiniones, intención de los textos, un anuncio y dos puntos de vista.',
+      blurb: 'Siete retos: hechos y opiniones, intención de los textos, un anuncio, dos posturas, una asamblea con varias voces y una recomendación escrita.',
       mode: 'learn',
       icon: 'scroll',
       activities: [
@@ -84,7 +87,7 @@ export const ST5: StationDef = {
           skill: 'perspectiva',
           title: 'Dos textos, dos posturas',
           instruction: 'Lee los dos textos y elige la respuesta.',
-          text: 'Texto A: La alcaldía anunció que, desde el lunes, las bicicletas tendrán un carril exclusivo de cuatro kilómetros en la avenida central.\n\nTexto B: Es absurdo quitarle espacio a los carros para unas cuantas bicicletas. Habrá más trancones y nadie lo va a usar.',
+          text: 'Texto A: La alcaldía anunció que, desde el lunes, las bicicletas tendrán un carril exclusivo de cuatro kilómetros en la avenida central. La obra costó 800 millones de pesos y se terminó en tres semanas. Según la Secretaría de Movilidad, el carril conectará dos colegios con el parque principal.\n\nTexto B: Es absurdo quitarle espacio a los carros para unas cuantas bicicletas. Habrá más trancones y nadie lo va a usar. Lo que la ciudad necesita son más puentes y más parqueaderos, no ideas copiadas de otros países que aquí jamás van a funcionar.',
           question: '¿En qué se diferencian los dos textos?',
           options: ['A informa un hecho y B expresa una opinión en contra', 'Los dos informan hechos', 'A da una opinión y B informa', 'Los dos tienen la misma postura'],
           answer: 0,
@@ -102,12 +105,49 @@ export const ST5: StationDef = {
           skill: 'perspectiva',
           title: 'Cada voz, su perspectiva',
           instruction: 'Lee y elige la respuesta.',
-          text: 'Para la rectora, el celular distrae a los estudiantes durante la clase. Para Julián, en cambio, es una herramienta para consultar tareas y diccionarios.',
+          text: 'En la reunión del consejo estudiantil se discutió si los celulares deben usarse en clase. Para la rectora, el celular distrae a los estudiantes durante la explicación y facilita que copien en las evaluaciones.\n\nPara Julián, en cambio, es una herramienta para consultar tareas y diccionarios, sobre todo porque en su casa no hay computador y el colegio tiene pocos libros disponibles.\n\nLa profesora Marta escuchó a ambos y propuso un acuerdo: el celular estaría guardado durante las evaluaciones, pero podría usarse en momentos concretos con un propósito académico.',
           question: '¿Por qué la rectora y Julián piensan distinto?',
           options: ['Porque uno de los dos miente', 'Porque cada uno habla desde lo que vive y necesita', 'Porque no conocen los celulares', 'Porque el celular no sirve para nada'],
           answer: 1,
           hints: ['Piensa en el papel de cada persona en el colegio.', 'Dos personas pueden decir cosas distintas y ambas tener razones.'],
           explanation: 'La perspectiva es el punto de vista desde donde habla cada persona. La rectora piensa en el orden de la clase; Julián, en su uso para estudiar.',
+        },
+        {
+          id: 's5-a6',
+          kind: 'choice',
+          skill: 'perspectiva',
+          title: 'Asamblea en la ribera',
+          instruction: 'Lee el texto completo. Responde sobre las posturas y sobre la intención con la que fue escrito.',
+          text: PUERTO,
+          question: '¿Por qué doña Rosa y Camilo tienen posturas distintas frente al puerto?',
+          options: ['Porque Camilo no conoce el río', 'Porque cada uno mira el proyecto desde lo que necesita y desde lo que podría ganar o perder', 'Porque doña Rosa quiere más empleos', 'Porque el biólogo convenció a los dos'],
+          answer: 1,
+          justify: {
+            question: '¿Cuál es la intención principal de este texto?',
+            options: ['Convencer al lector de que se construya el puerto', 'Informar presentando varias voces sin imponer una sola', 'Entretener con una historia de ficción', 'Advertir de un peligro inmediato'],
+            answer: 1,
+          },
+          hints: ['Pregunta: ¿qué vive y qué necesita cada persona? Su postura nace de ahí.', 'Fíjate en cómo termina el texto: ¿toma partido o deja abierta la decisión?'],
+          explanation: 'Doña Rosa depende de la pesca y teme perder el río; Camilo busca trabajo y ve una oportunidad. Cada perspectiva responde a una necesidad distinta. El texto informa: presenta datos y varias voces, y termina sin tomar partido.',
+        },
+        {
+          id: 's5-a7',
+          kind: 'write',
+          skill: 'perspectiva',
+          title: 'Tu recomendación argumentada',
+          instruction: 'Escribe tres o más oraciones: qué recomendarías a la comunidad y por qué, teniendo en cuenta al menos una de las voces.',
+          text: PUERTO,
+          prompt: '¿Qué le recomendarías a la comunidad? Justifica tu respuesta con una razón y menciona la postura de alguna de las personas del texto.',
+          groups: [
+            { label: 'Una recomendación o decisión (estudio, acuerdo, equilibrio, consultar…)', any: ['estudio', 'acuerdo', 'equilibrio', 'consult', 'decidir', 'esperar', 'proteger', 'cuidar', 'alternativa', 'dialogo', 'investig', 'votar', 'reunion', 'escuchar'], required: true },
+            { label: 'Menciona la postura de alguna voz (Rosa, Camilo, el biólogo, la empresa…)', any: ['rosa', 'camilo', 'biologo', 'empresa', 'pescador', 'pescadores', 'joven', 'jovenes', 'empleo', 'trabajo', 'peces', 'sustento'] },
+            { label: 'Una razón que justifique (porque, ya que, por eso…)', any: ['porque', 'ya que', 'por eso', 'debido', 'pues', 'por lo tanto', 'asi'] },
+          ],
+          minOptional: 1,
+          minWords: 20,
+          model: 'Recomiendo esperar el estudio del biólogo antes de votar, porque nadie sabe todavía cuánto afectaría el puerto a los peces. Doña Rosa depende del río y Camilo necesita trabajo; por eso la comunidad podría buscar un acuerdo que proteja la pesca y también genere empleos.',
+          hints: ['Primero decide qué recomiendas; después busca una razón que la sostenga.', 'Nombra a alguien del texto y explica qué necesita o teme.'],
+          explanation: 'Un buen argumento tiene una postura (lo que recomiendas), una razón (por qué) y tiene en cuenta otras perspectivas. Aquí no hay una única respuesta correcta, pero sí hay respuestas mejor justificadas.',
         },
       ],
     },

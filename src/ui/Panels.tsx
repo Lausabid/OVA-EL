@@ -7,6 +7,7 @@ import { closeOverlay, openOverlay, progressStore, resetProgress, settingsStore,
 import { speech } from '../core/speech';
 import { useStore } from '../core/store';
 import { Medal } from './Art';
+import { ConnectionBadge, QualityPicker } from './Widgets';
 
 export function badgeInfo(id: string): { name: string; desc: string; color: string } {
   if (id.startsWith('skill:')) {
@@ -147,17 +148,9 @@ export function SettingsPanel({ inGame }: { inGame: boolean }) {
       </section>
       <section className="grid content-start gap-3">
         <h3 className="m-0 text-lg font-extrabold">Gráficos y accesibilidad</h3>
-        <div role="radiogroup" aria-label="Calidad gráfica" className="grid grid-cols-2 gap-2">
-          {(['alto', 'lite'] as const).map((q) => (
-            <button key={q} role="radio" aria-checked={s.quality === q} className={`opt ${s.quality === q ? 'sel' : ''}`} onClick={() => settingsStore.set({ quality: q })}>
-              <span>
-                <b>{q === 'alto' ? 'Alto' : 'Lite'}</b>
-                <span className="block text-xs opacity-80">{q === 'alto' ? 'Sombras, más vegetación y fauna' : 'Más fluido en móviles y equipos modestos'}</span>
-              </span>
-            </button>
-          ))}
-        </div>
-        <p className="m-0 text-xs opacity-80">Ambos modos conservan todas las actividades. El suavizado de bordes se aplica al reiniciar la partida.</p>
+        <QualityPicker />
+        <p className="m-0 text-xs opacity-80">Todos los modos conservan todas las actividades. Si el celular va lento o se calienta, elige «Básico»: el juego usa menos memoria y batería. Si el juego detecta que no fluye, baja el nivel solo.</p>
+        <ConnectionBadge />
         <label className="grid gap-1 text-sm font-bold">
           Tamaño del texto
           <select className="rounded-lg border-2 p-2" style={{ borderColor: 'var(--line)', background: 'var(--paper)', color: 'var(--ink)' }} value={s.textScale} onChange={(e) => settingsStore.set({ textScale: Number(e.target.value) })}>
@@ -244,6 +237,15 @@ export function HelpPanel() {
             <li>Botón dorado: acción contextual. Botón «Frenar» a bordo.</li>
           </ul>
         </div>
+      </div>
+      <div className="card">
+        <h3 className="m-0 mb-1 font-extrabold">Sin internet y celulares sencillos</h3>
+        <ul className="m-0 list-disc pl-5 text-sm leading-relaxed">
+          <li>Abre la aplicación <b>una sola vez con internet</b>. Cuando el menú diga «Guardado: funciona sin internet», ya puedes usarla sin conexión, sin gastar datos.</li>
+          <li>Tu avance se guarda en el mismo dispositivo; no necesita internet ni cuenta.</li>
+          <li>Si el juego va lento o el celular se calienta, elige gráficos <b>Básico</b> en el menú o en Ajustes.</li>
+          <li>Puedes girar el celular: en horizontal y en vertical los textos se pueden recorrer deslizando.</li>
+        </ul>
       </div>
       <div className="card">
         <h3 className="m-0 mb-1 font-extrabold">Cómo avanzar</h3>

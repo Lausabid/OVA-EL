@@ -26,14 +26,14 @@ function Overlays() {
   if (overlay.type === 'module') body = <ModuleRunner key={overlay.moduleId} station={overlay.station} moduleId={overlay.moduleId} />;
   else {
     body = (
-      <div className="panel scroll-y fade-in max-h-[calc(100dvh-9rem)] w-[min(980px,96vw)]" role="dialog" aria-modal="true" aria-label={titles[overlay.type] ?? 'Insignias'}>
-        <header className="sticky top-0 z-10 flex items-center gap-2 rounded-t-[16px] px-4 py-3" style={{ background: 'var(--teal)', color: '#fff' }}>
+      <div className="panel modal-panel fade-in" role="dialog" aria-modal="true" aria-label={titles[overlay.type] ?? 'Insignias'}>
+        <header className="modal-head flex items-center gap-2 px-4 py-3">
           <h2 className="m-0 flex-1 text-lg font-extrabold">{overlay.type === 'badge' ? 'Insignias' : titles[overlay.type]}</h2>
           <button className="iconbtn" onClick={() => closeOverlay()} aria-label="Cerrar">
             <Icon name="close" />
           </button>
         </header>
-        <div className="p-4 md:p-6">
+        <div className="modal-body p-4 md:p-6">
           {overlay.type === 'journal' && <Journal />}
           {overlay.type === 'map' && <MapOverlay />}
           {overlay.type === 'settings' && <SettingsPanel inGame={screen === 'game'} />}
@@ -46,8 +46,7 @@ function Overlays() {
   }
   return (
     <div
-      className="no-print fixed inset-0 z-50 grid place-items-center overflow-hidden p-2 pb-32"
-      style={{ background: 'rgba(4,22,24,.62)' }}
+      className="no-print modal-wrap"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget && overlay.type !== 'module') closeOverlay();
       }}
@@ -69,8 +68,9 @@ export default function App() {
     const root = document.documentElement;
     root.classList.toggle('hc', settings.contrast);
     root.classList.toggle('rm', settings.reducedMotion);
+    root.classList.toggle('lite', settings.quality !== 'alto');
     root.style.fontSize = `${16 * settings.textScale}px`;
-  }, [settings.contrast, settings.reducedMotion, settings.textScale]);
+  }, [settings.contrast, settings.reducedMotion, settings.textScale, settings.quality]);
 
   // cierre narrativo al terminar la última estación
   useEffect(() => {
