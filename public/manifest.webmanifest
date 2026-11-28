@@ -1,0 +1,20 @@
+{
+  "name": "Sinú entre Líneas: navega, descubre e infiere",
+  "short_name": "Sinú entre Líneas",
+  "description": "Videojuego educativo 3D para fortalecer la comprensión inferencial navegando el río Sinú (Córdoba, Colombia).",
+  "lang": "es-CO",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "landscape",
+  "background_color": "#0b2a2b",
+  "theme_color": "#0f4c4d",
+  "categories": ["education", "games"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

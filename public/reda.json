@@ -1,0 +1,22 @@
+{
+  "titulo": "Sinú entre Líneas: navega, descubre e infiere",
+  "tipoRecurso": "Objeto Virtual de Aprendizaje (OVA) · videojuego educativo 3D",
+  "autor": "Lausabid Polo Romero",
+  "institucion": "Universidad de Córdoba (Colombia)",
+  "curso": "Inteligencia Artificial Aplicada a la Educación",
+  "idioma": "es-CO",
+  "area": "Lenguaje · Comprensión lectora inferencial",
+  "poblacion": "Estudiantes de 12 a 13 años (grado séptimo)",
+  "descripcion": "Juego educativo en tercera persona para fortalecer la comprensión inferencial y el paso del pensamiento concreto al abstracto, mediante la navegación del río Sinú y seis casas flotantes con actividades interactivas.",
+  "palabrasClave": ["comprensión lectora", "inferencia", "pensamiento abstracto", "río Sinú", "Córdoba", "videojuego educativo", "Three.js"],
+  "formato": "text/html · aplicación web (React, TypeScript, Vite, Three.js)",
+  "requisitosTecnicos": "Navegador moderno con WebGL2. Funciona sin conexión después de la primera carga (PWA).",
+  "licencia": "CC BY-NC-SA 4.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es",
+  "identificadorRepositorio": "Pendiente de asignación por el repositorio institucional",
+  "referenciasCurriculares": [
+    "MEN (2006). Estándares Básicos de Competencias del Lenguaje, grupo 6.º–7.º.",
+    "MEN (2016). Derechos Básicos de Aprendizaje de Lenguaje, versión 2, grado 7.º."
+  ],
+  "version": "1.0.0"
+}

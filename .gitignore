@@ -1,0 +1,24 @@
+# dependencias y compilación
+node_modules/
+dist/
+.vite/
+
+# registros y temporales
+*.log
+npm-debug.log*
+*.tmp
+.cache/
+.DS_Store
+Thumbs.db
+
+# editores
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# entorno
+.env
+.env.*
+
+# paquete de entrega
+*.zip

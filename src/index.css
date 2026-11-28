@@ -1,0 +1,326 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #fbf5e4;
+  --paper2: #f3e8cc;
+  --ink: #2b2118;
+  --ink2: #5a4a38;
+  --teal: #0f4c4d;
+  --teal2: #1fa6a0;
+  --gold: #f2b632;
+  --coral: #e0607e;
+  --ok: #1f7a46;
+  --bad: #b3261e;
+  --glass: rgba(9, 38, 40, 0.74);
+  --line: #d8c9a3;
+  --focus: #ffb300;
+}
+
+html.hc {
+  --paper: #000;
+  --paper2: #141414;
+  --ink: #fff;
+  --ink2: #f2f2f2;
+  --teal: #000;
+  --teal2: #ffe600;
+  --gold: #ffe600;
+  --coral: #ff8ad0;
+  --ok: #54ff91;
+  --bad: #ff7b7b;
+  --glass: rgba(0, 0, 0, 0.92);
+  --line: #fff;
+  --focus: #00e5ff;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  background: #0b2a2b;
+  color: var(--ink);
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+.serif {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.panel {
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.5);
+}
+.glass {
+  background: var(--glass);
+  color: #fff;
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 14px;
+}
+html.hc .glass {
+  border-color: #fff;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.55rem 1.1rem;
+  border-radius: 12px;
+  font-weight: 700;
+  border: 2px solid var(--teal);
+  color: var(--teal);
+  background: var(--paper);
+  cursor: pointer;
+  transition: transform 0.12s, background 0.15s;
+  user-select: none;
+}
+html.hc .btn {
+  border-color: #fff;
+  color: #fff;
+}
+.btn:hover:not(:disabled) {
+  background: var(--paper2);
+  transform: translateY(-1px);
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.btn-primary {
+  background: var(--teal);
+  color: #fff;
+  border-color: var(--teal);
+}
+html.hc .btn-primary {
+  background: #ffe600;
+  color: #000;
+  border-color: #ffe600;
+}
+.btn-primary:hover:not(:disabled) {
+  background: #0c6264;
+}
+html.hc .btn-primary:hover:not(:disabled) {
+  background: #fff3a0;
+}
+.btn-gold {
+  background: var(--gold);
+  border-color: #b88410;
+  color: #2b2118;
+}
+.btn-gold:hover:not(:disabled) {
+  background: #ffc94d;
+}
+.btn-ghost {
+  background: transparent;
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.55);
+}
+.btn-ghost:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.14);
+}
+.iconbtn {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  color: #fff;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: var(--glass);
+}
+.iconbtn:hover {
+  background: rgba(31, 166, 160, 0.55);
+}
+html.hc .iconbtn {
+  border-color: #fff;
+}
+
+.chip {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: var(--paper2);
+  border: 1px solid var(--line);
+}
+
+.opt {
+  display: flex;
+  gap: 0.7rem;
+  align-items: flex-start;
+  width: 100%;
+  text-align: left;
+  padding: 0.7rem 0.9rem;
+  border-radius: 12px;
+  border: 2px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.opt:hover:not(:disabled) {
+  border-color: var(--teal2);
+  background: var(--paper2);
+}
+.opt[aria-checked="true"],
+.opt.sel {
+  border-color: var(--teal2);
+  background: color-mix(in srgb, var(--teal2) 18%, var(--paper));
+  box-shadow: inset 0 0 0 1px var(--teal2);
+}
+.opt.good {
+  border-color: var(--ok);
+  background: color-mix(in srgb, var(--ok) 16%, var(--paper));
+}
+.opt.badx {
+  border-color: var(--bad);
+  background: color-mix(in srgb, var(--bad) 14%, var(--paper));
+}
+
+.reading {
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.7;
+  background: var(--paper2);
+  border-left: 5px solid var(--gold);
+  border-radius: 10px;
+  padding: 0.9rem 1.1rem;
+}
+.seg {
+  cursor: pointer;
+  border-radius: 6px;
+  padding: 0.1rem 0.15rem;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: background 0.12s;
+  border-bottom: 2px dotted var(--line);
+}
+.seg:hover {
+  background: color-mix(in srgb, var(--gold) 35%, transparent);
+}
+.seg.sel {
+  background: color-mix(in srgb, var(--gold) 70%, transparent);
+  border-bottom: 2px solid #b88410;
+}
+html.hc .seg.sel {
+  background: #ffe600;
+  color: #000;
+}
+.seg.ok {
+  background: color-mix(in srgb, var(--ok) 28%, transparent);
+  border-bottom: 2px solid var(--ok);
+}
+.seg.no {
+  background: color-mix(in srgb, var(--bad) 22%, transparent);
+  border-bottom: 2px solid var(--bad);
+}
+
+.bucket {
+  border: 2px dashed var(--line);
+  border-radius: 14px;
+  padding: 0.6rem;
+  min-height: 90px;
+  background: color-mix(in srgb, var(--paper2) 60%, transparent);
+}
+.bucket.over {
+  border-color: var(--teal2);
+  background: color-mix(in srgb, var(--teal2) 14%, var(--paper));
+}
+.card {
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  padding: 0.55rem 0.75rem;
+}
+
+.fade-in {
+  animation: fadein 0.25s ease-out both;
+}
+@keyframes fadein {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+.bob {
+  animation: bob 2.4s ease-in-out infinite;
+}
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(242, 182, 50, 0.7);
+  }
+  100% {
+    box-shadow: 0 0 0 16px rgba(242, 182, 50, 0);
+  }
+}
+.pulse {
+  animation: pulse-ring 1.4s infinite;
+}
+@keyframes wave {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-120px);
+  }
+}
+.wave {
+  animation: wave 8s linear infinite;
+}
+
+html.rm *,
+html.rm *::before,
+html.rm *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+.scroll-y {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+input[type="range"] {
+  accent-color: var(--teal2);
+  width: 100%;
+}
+
+@media print {
+  body {
+    overflow: visible;
+    background: #fff;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
