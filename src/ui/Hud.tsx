@@ -3,7 +3,7 @@ import { STATIONS } from '../content/stations';
 import { audio } from '../core/audio';
 import { input } from '../core/input';
 import { speech } from '../core/speech';
-import { hudStore, openOverlay, progressStore, settingsStore, toast, uiStore } from '../core/state';
+import { hudStore, nextStationIndex, openOverlay, progressStore, settingsStore, skipToNextHouse, toast, uiStore } from '../core/state';
 import { useStore } from '../core/store';
 import { gameRef } from './gameRef';
 import { Icon, PonchiAvatar } from './Art';
@@ -93,6 +93,19 @@ export function Hud() {
         <button className="iconbtn" aria-label="Escuchar la indicación (H)" title="Escuchar la indicación (H)" onClick={() => (speech.lastText ? speech.repeat() : gameRef.current?.speakObjective())}>
           <Icon name="sound" />
         </button>
+        {done < STATIONS.length && (
+          <button
+            className="iconbtn skipbtn"
+            aria-label={`Saltar a la siguiente casa flotante (casa ${nextStationIndex() + 2 <= STATIONS.length ? nextStationIndex() + 2 : STATIONS.length})`}
+            title="Saltar a la siguiente casa flotante"
+            onClick={() => {
+              const n = skipToNextHouse();
+              if (n !== null) toast(done + 1 >= STATIONS.length ? 'Viaje completado' : `Casa ${n} habilitada: ya puedes navegar hasta ella`);
+            }}
+          >
+            <Icon name="skip" />
+          </button>
+        )}
         <button className="iconbtn" aria-label="Contenidos: conceptos, cuentos e historietas" title="Contenidos" onClick={() => openOverlay({ type: 'contents' })}>
           <Icon name="library" />
         </button>
@@ -115,7 +128,7 @@ export function Hud() {
             <div className="text-2xl font-extrabold tabular-nums">{hud.speed}</div>
             <div className="text-xs leading-tight opacity-80">km/h</div>
             <div className="ml-1 h-2 w-24 overflow-hidden rounded-full bg-white/20" aria-hidden="true">
-              <div className="h-full rounded-full" style={{ width: `${Math.min(100, (hud.speed / 47) * 100)}%`, background: 'var(--gold)' }} />
+              <div className="h-full rounded-full" style={{ width: `${Math.min(100, (hud.speed / 80) * 100)}%`, background: 'var(--gold)' }} />
             </div>
           </div>
           {navAssist && hud.mode === 'boat' && hud.motorOn && (

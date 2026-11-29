@@ -289,6 +289,18 @@ export function completeModule(moduleId: string): string[] {
   return added;
 }
 
+/**
+ * Atajo de presentación: da por superada la casa flotante que toca (sin responder sus actividades)
+ * para habilitar la siguiente. No registra intentos, así que el informe no se altera.
+ * Devuelve el número de la casa habilitada (1..6) o null si ya no quedan casas por saltar.
+ */
+export function skipToNextHouse(): number | null {
+  const next = nextStationIndex();
+  if (next >= STATIONS.length) return null;
+  for (const m of STATIONS[next].modules) completeModule(m.id);
+  return next + 2 <= STATIONS.length ? next + 2 : STATIONS.length;
+}
+
 export function toggleChecklist(key: string) {
   const p = progressStore.get();
   savePatch({ checklist: { ...p.checklist, [key]: !p.checklist[key] } });

@@ -148,6 +148,20 @@ html.hc .btn-primary:hover:not(:disabled) {
 .iconbtn:hover {
   background: rgba(31, 166, 160, 0.55);
 }
+/* Botón «Saltar a la siguiente casa» (atajo de presentación) */
+.iconbtn.skipbtn {
+  color: #2b2118;
+  background: var(--gold, #f2b84b);
+  border-color: rgba(255, 255, 255, 0.7);
+}
+.iconbtn.skipbtn:hover {
+  background: #ffd36e;
+}
+@media (pointer: coarse) {
+  .iconbtn.skipbtn {
+    background: var(--gold, #f2b84b);
+  }
+}
 html.hc .iconbtn {
   border-color: #fff;
 }

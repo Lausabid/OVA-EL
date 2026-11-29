@@ -7,7 +7,7 @@
  * Toda la aplicación (código, estilos y contenidos) viaja dentro de index.html, así que con una sola
  * visita con internet queda disponible para siempre sin conexión.
  * Al activarse, borra las cachés de versiones anteriores. */
-const VERSION = 'v2.1.0';
+const VERSION = 'v2.2.0';
 const CACHE = `sinu-entre-lineas-${VERSION}`;
 const PRECACHE = [
   './',

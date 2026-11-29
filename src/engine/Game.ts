@@ -37,7 +37,8 @@ interface Interactable {
   run: () => void;
 }
 
-const MAX_SPEED = 13;
+/** Velocidad de referencia del barco (m/s). Subida para que la navegación sea ágil, también en el teléfono. */
+const MAX_SPEED = 30;
 const WALK = 4.6;
 const RUN = 9.2;
 
@@ -505,10 +506,10 @@ export class Game {
     this.bState = 'free';
     this.tied = false;
     this.motorOn = true;
-    this.bSpeed = 2;
+    this.bSpeed = 5;
     const fwd = this.tmpV.set(Math.sin(this.bh), 0, Math.cos(this.bh));
-    this.bvx = fwd.x * 2 - place.lx * 1.6;
-    this.bvz = fwd.z * 2 - place.lz * 1.6;
+    this.bvx = fwd.x * 5 - place.lx * 1.6;
+    this.bvz = fwd.z * 5 - place.lz * 1.6;
     this.dockIdx = -2;
     audio.sfx('engine');
     audio.sfx('rope');
@@ -533,8 +534,8 @@ export class Game {
           };
         }
         const d = this.canDockInfo();
-        if (d && d.dist < 10) {
-          const ok = Math.abs(this.bSpeed) < 6.5;
+        if (d && d.dist < 14) {
+          const ok = Math.abs(this.bSpeed) < 9;
           return {
             label: ok ? `Atracar en la casa ${d.idx + 1}` : 'Reduce la velocidad para atracar',
             enabled: ok,
@@ -956,17 +957,23 @@ export class Game {
     let vR = this.bvx * rx + this.bvz * rz;
 
     let acc = 0;
-    if (throttle > 0) acc = 6.8 * throttle * (1 - Math.max(0, vF) / MAX_SPEED);
-    else if (throttle < 0) acc = 4.2 * throttle * (1 + Math.min(0, vF) / 5);
+    // Motor más potente y menos fricción: el barco acelera rápido y llega a ≈ 80 km/h
+    if (throttle > 0) acc = 17 * throttle * (1 - Math.max(0, vF) / MAX_SPEED);
+    else if (throttle < 0) acc = 9 * throttle * (1 + Math.min(0, vF) / 8);
     vF += acc * dt;
-    vF *= Math.exp(-(this.motorOn && throttle === 0 ? 0.55 : 0.32) * dt);
-    if (input.brake) vF *= Math.exp(-3.2 * dt);
+    vF *= Math.exp(-(this.motorOn && throttle === 0 ? 0.6 : 0.2) * dt);
+    if (input.brake) vF *= Math.exp(-3.6 * dt);
+    // Frenado suave al acercarse a la casa que toca: evita pasarse de largo con tanta velocidad
+    if (!this.autopilot && vF > 8) {
+      const nd = this.canDockInfo();
+      if (nd && nd.idx === nextStationIndex() && nd.dist < 50) vF *= Math.exp(-1.8 * (1 - nd.dist / 50) * dt);
+    }
     vR *= Math.exp(-2.4 * dt);
 
     const sgn = vF >= 0 ? 1 : -1;
-    const turnMax = 1.35 - 0.7 * Math.min(1, Math.abs(vF) / MAX_SPEED);
-    const target = -steer * turnMax * clamp(Math.abs(vF) / 2.5, 0, 1) * sgn;
-    this.yawRate = damp(this.yawRate, target, 3.2, dt);
+    const turnMax = 1.5 - 0.65 * Math.min(1, Math.abs(vF) / MAX_SPEED);
+    const target = -steer * turnMax * clamp(Math.abs(vF) / 3, 0, 1) * sgn;
+    this.yawRate = damp(this.yawRate, target, 4.2, dt);
     this.bh += this.yawRate * dt;
 
     const nfx = Math.sin(this.bh);
@@ -1039,7 +1046,7 @@ export class Game {
       this.navSpeech = this.t;
     }
     // piloto: atraque automático
-    if (this.autopilot && info && info.dist < 4.5 && Math.abs(this.bSpeed) < 4) {
+    if (this.autopilot && info && info.dist < 5 && Math.abs(this.bSpeed) < 5) {
       this.beginDock(info.idx);
     }
   }
@@ -1109,8 +1116,8 @@ export class Game {
     const desired = Math.atan2(gx - this.bx, gz - this.bz);
     const diff = wrapAngle(desired - this.bh);
     const steer = clamp(-diff * 1.8, -1, 1);
-    const wantSpeed = useSlot ? 2.5 : clamp(remaining * 0.22, 3, 9.5);
-    const y = this.bSpeed < wantSpeed ? clamp((wantSpeed - this.bSpeed) * 0.6, 0, 1) : this.bSpeed > wantSpeed + 1.5 ? -0.3 : 0;
+    const wantSpeed = useSlot ? 2.5 : clamp(remaining * 0.2, 3, 17);
+    const y = this.bSpeed < wantSpeed ? clamp((wantSpeed - this.bSpeed) * 0.6, 0, 1) : this.bSpeed > wantSpeed + 1.5 ? -0.5 : 0;
     return { x: steer, y: Math.abs(diff) > 1.0 ? Math.min(y, 0.3) : y };
   }
 
@@ -1317,7 +1324,7 @@ export class Game {
       if (!this.motorOn) text = 'Enciende el motor';
       else if (next < STATIONS.length) {
         const d = this.canDockInfo();
-        text = d && d.dist < 12 && d.idx === next ? 'Reduce la velocidad y atraca' : `Navega hacia la estación ${next + 1}: ${STATIONS[next].name}`;
+        text = d && d.dist < 16 && d.idx === next ? 'Reduce la velocidad y atraca' : `Navega hacia la estación ${next + 1}: ${STATIONS[next].name}`;
       }
     } else if (this.bState === 'docked') {
       const done = this.dockIdx >= 0 && p.completedStations.includes(this.dockIdx);
